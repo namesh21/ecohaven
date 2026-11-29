@@ -31,6 +31,18 @@ const { home } = en;
         </div>
       </div>
     </section>
+    <section class="focus section">
+      <div class="container">
+        <p class="section-kicker">OUR FOCUS</p>
+        <h2 class="section-title">Care for nature, in action.</h2>
+        <div class="focus-grid">
+          <article class="focus-card"><span>01</span><h3>Protect ecosystems</h3><p>Support the protection of biodiversity and the natural resources that sustain life.</p></article>
+          <article class="focus-card"><span>02</span><h3>Restore landscapes</h3><p>Encourage restoration initiatives that help degraded environments recover and thrive.</p></article>
+          <article class="focus-card"><span>03</span><h3>Grow awareness</h3><p>Build environmental understanding through education, community participation, and collaboration.</p></article>
+        </div>
+        <a class="focus-link" href="/en/about/">Discover our approach <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
   </main>
   <SiteFooter lang="en" />
 </BaseLayout>
@@ -58,4 +70,15 @@ const { home } = en;
     .hero-location { margin-top: 55px; }
     .intro-grid { grid-template-columns: 1fr; gap: 18px; }
   }
+
+  .focus { background: #e9e4d5; }
+  .focus .section-title { max-width: 760px; margin: 18px 0 42px; }
+  .focus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .focus-card { min-height: 240px; padding: 28px; border: 1px solid rgb(24 61 43 / 16%); border-radius: var(--radius-md); background: rgb(248 247 242 / 60%); }
+  .focus-card span { color: var(--color-green); font-size: 11px; letter-spacing: .16em; }
+  .focus-card h3 { margin: 24px 0 12px; font: 400 26px/1.15 var(--font-heading); }
+  .focus-card p { margin: 0; color: var(--color-gray); font-size: 14px; }
+  .focus-link { display: inline-flex; gap: 12px; margin-top: 36px; font-size: 13px; font-weight: 700; color: var(--color-forest); }
+  .focus-link:hover { color: var(--color-green); }
+  @media (max-width: 700px) { .focus-grid { grid-template-columns: 1fr; } .focus-card { min-height: unset; } }
 </style>
