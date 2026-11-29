@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+
+const contentMap = {
+  en: {
+    about: {
+      title: 'About EcoHaven',
+      eyebrow: 'WHO WE ARE',
+      intro: 'EcoHaven International is a Colombian nonprofit foundation committed to environmental protection and sustainable development.',
+      sections: [
+        ['Our purpose', 'We work to protect natural resources, care for ecosystems, and encourage environmental awareness through collaborative initiatives.'],
+        ['Our approach', 'We believe conservation is strengthened by education, community participation, partnerships, and practical action.'],
+        ['Working together', 'We welcome collaboration with communities, institutions, organizations, and people who share a commitment to a healthier environment.'],
+      ],
+      cta: 'Explore our initiatives', ctaHref: '/en/projects/'
+    },
+    projects: {
+      title: 'Projects & initiatives',
+      eyebrow: 'OUR WORK',
+      intro: 'Environmental action begins with practical initiatives and partnerships that help care for the places we share.',
+      sections: [
+        ['Native seed and nursery support', 'Supporting the availability and use of native seeds as part of environmental restoration and nursery initiatives.'],
+        ['Restoration of degraded areas', 'Encouraging activities that help recover degraded landscapes, protect soils, and support ecosystem resilience.'],
+        ['Environmental education', 'Promoting awareness and learning about biodiversity, conservation, and responsible use of natural resources.'],
+      ],
+      cta: 'Learn about our mission', ctaHref: '/en/about/'
+    },
+    impact: {
+      title: 'Our environmental impact',
+      eyebrow: 'WHY IT MATTERS',
+      intro: 'We aim to contribute to healthier ecosystems through conservation, restoration, and environmental education.',
+      sections: [
+        ['Ecosystems', 'Protecting biodiversity and supporting ecosystem recovery are central to our environmental focus.'],
+        ['Communities', 'We value partnerships and local participation in environmental work and learning.'],
+        ['Transparency', 'We will share verified project information and results as documentation becomes available.'],
+      ],
+      cta: 'View our projects', ctaHref: '/en/projects/'
+    },
+    donate: {
+      title: 'Support our mission',
+      eyebrow: 'BE PART OF THE CHANGE',
+      intro: 'Your support can help environmental initiatives, restoration activities, education, and partnerships grow.',
+      sections: [
+        ['Support with care', 'We are preparing donation channels and information to make contributions clear, secure, and transparent.'],
+        ['Partner with us', 'Organizations and individuals can also support through expertise, materials, volunteering, and collaborative projects.'],
+        ['Accountability', 'Before donations open, we will publish verified information about contribution methods and how resources are used.'],
+      ],
+      cta: 'Contact us to collaborate', ctaHref: '/en/contact/'
+    },
+    contact: {
+      title: 'Let’s work together',
+      eyebrow: 'CONTACT ECOHAVEN',
+      intro: 'Connect with EcoHaven International to explore environmental partnerships, volunteering, or institutional collaboration.',
+      sections: [
+        ['Partnerships', 'We welcome conversations with organizations and institutions interested in environmental projects and collaboration.'],
+        ['Volunteering', 'If you would like to contribute your time or skills, contact us to discuss possible opportunities.'],
+        ['General inquiries', 'Reach out to start a conversation about our work and shared environmental goals.'],
+      ],
+      cta: 'Back to our projects', ctaHref: '/en/projects/'
+    }
+  },
+  es: {
+    nosotros: {
+      title: 'Sobre EcoHaven',
+      eyebrow: 'QUIÉNES SOMOS',
+      intro: 'EcoHaven International es una fundación colombiana sin ánimo de lucro comprometida con la protección ambiental y el desarrollo sostenible.',
+      sections: [
+        ['Nuestro propósito', 'Trabajamos para proteger los recursos naturales, cuidar los ecosistemas y promover la conciencia ambiental a través de iniciativas colaborativas.'],
+        ['Nuestra forma de trabajar', 'Creemos que la conservación se fortalece mediante la educación, la participación comunitaria, las alianzas y la acción práctica.'],
+        ['Construir en conjunto', 'Invitamos a comunidades, instituciones, organizaciones y personas que compartan el compromiso con un ambiente saludable a colaborar.'],
+      ],
+      cta: 'Conoce nuestras iniciativas', ctaHref: '/es/proyectos/'
+    },
+    proyectos: {
+      title: 'Proyectos e iniciativas',
+      eyebrow: 'NUESTRO TRABAJO',
+      intro: 'La acción ambiental comienza con iniciativas prácticas y alianzas que contribuyen al cuidado de los lugares que compartimos.',
+      sections: [
+        ['Semillas nativas y viveros', 'Apoyamos la disponibilidad y el uso de semillas nativas como parte de iniciativas de restauración ambiental y viveros.'],
+        ['Restauración de áreas degradadas', 'Promovemos actividades que contribuyan a recuperar paisajes degradados, proteger suelos y fortalecer la resiliencia de los ecosistemas.'],
+        ['Educación ambiental', 'Fomentamos la sensibilización y el aprendizaje sobre biodiversidad, conservación y uso responsable de los recursos naturales.'],
+      ],
+      cta: 'Conoce nuestra misión', ctaHref: '/es/nosotros/'
+    },
+    impacto: {
+      title: 'Nuestro impacto ambiental',
+      eyebrow: 'POR QUÉ IMPORTA',
+      intro: 'Buscamos contribuir a ecosistemas saludables a través de la conservación, la restauración y la educación ambiental.',
+      sections: [
+        ['Ecosistemas', 'La protección de la biodiversidad y la recuperación de los ecosistemas son centrales en nuestro enfoque ambiental.'],
+        ['Comunidades', 'Valoramos las alianzas y la participación local en iniciativas ambientales y de aprendizaje.'],
+        ['Transparencia', 'Compartiremos información verificada sobre proyectos y resultados a medida que esté disponible la documentación.'],
+      ],
+      cta: 'Ver proyectos', ctaHref: '/es/proyectos/'
+    },
+    donaciones: {
+      title: 'Apoya nuestra misión',
+      eyebrow: 'SÉ PARTE DEL CAMBIO',
+      intro: 'Tu apoyo puede contribuir al crecimiento de iniciativas ambientales, actividades de restauración, educación y alianzas.',
+      sections: [
+        ['Apoyo responsable', 'Estamos preparando canales e información para que las contribuciones sean claras, seguras y transparentes.'],
+        ['Construye alianzas', 'Personas y organizaciones también pueden contribuir con conocimientos, materiales, voluntariado y proyectos conjuntos.'],
+        ['Rendición de cuentas', 'Antes de habilitar donaciones, publicaremos información verificada sobre los métodos de contribución y el uso de los recursos.'],
+      ],
+      cta: 'Contáctanos para colaborar', ctaHref: '/es/contacto/'
+    },
+    contacto: {
+      title: 'Trabajemos juntos',
+      eyebrow: 'CONTACTO ECOHAVEN',
+      intro: 'Conéctate con EcoHaven International para explorar alianzas ambientales, voluntariado o colaboración institucional.',
+      sections: [
+        ['Alianzas', 'Nos interesa conversar con organizaciones e instituciones que quieran colaborar en proyectos ambientales.'],
+        ['Voluntariado', 'Si deseas aportar tu tiempo o habilidades, contáctanos para conversar sobre posibles oportunidades.'],
+        ['Consultas generales', 'Escríbenos para iniciar una conversación sobre nuestro trabajo y objetivos ambientales compartidos.'],
+      ],
+      cta: 'Volver a los proyectos', ctaHref: '/es/proyectos/'
+    }
+  }
+};
+
+export function getStaticPaths() {
+  return [
+    ...Object.keys(contentMap.en).map((slug) => ({ params: { lang: 'en', slug } })),
+    ...Object.keys(contentMap.es).map((slug) => ({ params: { lang: 'es', slug } })),
+  ];
+}
+
+const { lang, slug } = Astro.params;
+const page = contentMap[lang][slug];
+const isEnglish = lang === 'en';
+const pagePath = `/${lang}/${slug}/`;
+const pairedSlug = ({ about: 'nosotros', projects: 'proyectos', impact: 'impacto', donate: 'donaciones', contact: 'contacto', nosotros: 'about', proyectos: 'projects', impacto: 'impact', donaciones: 'donate', contacto: 'contact' })[slug];
+const pairedPath = `/${isEnglish ? 'es' : 'en'}/${pairedSlug}/`;
+---
+<BaseLayout title={`${page.title} | EcoHaven International`} description={page.intro} lang={lang} canonicalPath={pagePath}>
+  <SiteHeader lang={lang} />
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">{page.eyebrow}</p>
+        <h1>{page.title}</h1>
+        <p class="page-intro">{page.intro}</p>
+      </div>
+    </section>
+    <section class="page-content section">
+      <div class="container content-grid">
+        {page.sections.map(([heading, body], index) => (
+          <article class="content-card">
+            <span class="card-number">{String(index + 1).padStart(2, '0')}</span>
+            <h2>{heading}</h2>
+            <p>{body}</p>
+          </article>
+        ))}
+      </div>
+      <div class="container page-cta">
+        <a class="btn btn-primary" href={page.ctaHref}>{page.cta}<span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <SiteFooter lang={lang} />
+</BaseLayout>
+<style>
+  .page-hero { padding: 180px 0 110px; background: radial-gradient(ellipse at 80% 25%, #527b50 0%, #294c36 40%, #183d2b 78%); color: var(--color-cream); }
+  .eyebrow { color: var(--color-sage); font-size: 11px; font-weight: 700; letter-spacing: .22em; }
+  h1 { max-width: 900px; margin: 24px 0; font-family: var(--font-heading); font-size: clamp(3.2rem, 7vw, 6.3rem); font-weight: 400; line-height: 1; letter-spacing: -.04em; }
+  .page-intro { max-width: 700px; color: rgb(248 247 242 / 78%); font-size: clamp(16px, 2vw, 20px); }
+  .page-content { background: var(--color-cream); }
+  .content-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .content-card { min-height: 290px; padding: 32px; border: 1px solid rgb(24 61 43 / 12%); border-radius: var(--radius-md); background: #fff; }
+  .card-number { color: var(--color-green); font-size: 11px; letter-spacing: .18em; }
+  h2 { margin: 30px 0 12px; font-family: var(--font-heading); font-size: 28px; font-weight: 400; line-height: 1.15; }
+  .content-card p { margin: 0; color: var(--color-gray); font-size: 15px; }
+  .page-cta { margin-top: 42px; }
+  @media (max-width: 800px) { .content-grid { grid-template-columns: 1fr; } .content-card { min-height: unset; } .page-hero { padding: 150px 0 80px; } }
+</style>
