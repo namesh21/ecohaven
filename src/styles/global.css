@@ -54,3 +54,15 @@ button { cursor: pointer; font: inherit; }
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Editorial photography feature shared by both homepages */
+.field-note { background: #f8f7f2; padding-block: clamp(64px, 9vw, 120px); }
+.field-note-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(30px, 7vw, 100px); }
+.field-note-image { min-height: 570px; border-radius: 3px; background: url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1400&q=85') center/cover; position: relative; }
+.field-note-image::after { content: ''; position: absolute; inset: 18px; border: 1px solid rgb(248 247 242 / 32%); pointer-events: none; }
+.field-note-copy { max-width: 560px; }
+.field-note-index { margin: 28px 0 10px; font: italic 15px var(--font-heading); color: var(--color-green); }
+.field-note-copy .section-title { font-size: clamp(2.5rem, 4.5vw, 4.4rem); }
+.field-note-copy > p:not(.section-kicker):not(.field-note-index) { margin-top: 24px; color: var(--color-gray); line-height: 1.9; font-size: 16px; }
+@media (max-width: 850px) { .field-note-grid { grid-template-columns: 1fr; } .field-note-image { min-height: 420px; } .field-note-copy { max-width: 720px; } }
+@media (max-width: 700px) { .field-note-image { min-height: 330px; } }

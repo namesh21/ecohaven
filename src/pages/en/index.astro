@@ -31,6 +31,18 @@ const { home } = en;
         </div>
       </div>
     </section>
+    <section class="field-note section">
+      <div class="container field-note-grid">
+        <div class="field-note-image" role="img" aria-label="Forest canopy in a tropical landscape"></div>
+        <div class="field-note-copy">
+          <p class="section-kicker">BEYOND AWARENESS</p>
+          <p class="field-note-index">A commitment that takes root.</p>
+          <h2 class="section-title">Nature needs more than good intentions.</h2>
+          <p>Meaningful conservation takes patience, local knowledge, and people willing to turn shared values into lasting action. We work toward a future where nature and communities can thrive together.</p>
+          <a class="focus-link" href="/en/about/">Learn more about EcoHaven <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
     <section class="focus section">
       <div class="container">
         <p class="section-kicker">OUR FOCUS</p>
@@ -111,4 +123,30 @@ const { home } = en;
     .hero-content { padding-top: 135px; }
     .hero h1 { text-wrap: unset; }
   }
+
+  /* Editorial layout refinements (scoped to this page) */
+  .hero { min-height: min(850px, 100svh); }
+  .hero::before, .hero::after { display: none; }
+  .hero-content { padding-top: 150px; padding-bottom: 105px; }
+  .hero h1 { font-size: clamp(3.6rem, 8vw, 7.4rem); max-width: 900px; }
+  .hero .eyebrow { display: inline-flex; align-items: center; gap: 12px; }
+  .hero .eyebrow::before { content: ''; width: 30px; height: 1px; background: var(--color-sage); }
+  .focus { background: #e9e4d5; }
+  .focus .section-title { max-width: 800px; }
+  .focus-grid { gap: 0; border-top: 1px solid rgb(24 61 43 / 18%); }
+  .focus-card { background: transparent; border: 0; border-radius: 0; padding: 32px 30px 34px 0; min-height: 280px; border-bottom: 1px solid rgb(24 61 43 / 18%); }
+  .focus-card + .focus-card { padding-left: 30px; border-left: 1px solid rgb(24 61 43 / 18%); }
+  .focus-card span { display: inline-block; padding-bottom: 26px; }
+  .focus-card h3 { font-size: 32px; margin: 8px 0 16px; }
+  .focus-card:hover { transform: translateY(-3px); box-shadow: none; background: transparent; }
+  .focus-card p { font-size: 15px; line-height: 1.8; max-width: 300px; }
+  @media (max-width: 850px) { .field-note-grid { grid-template-columns: 1fr; } .field-note-image { min-height: 420px; } .field-note-copy { max-width: 720px; } }
+  @media (max-width: 700px) {
+    .hero { min-height: 760px; }
+    .hero-content { padding-top: 140px; }
+    .hero h1 { font-size: clamp(3.4rem, 14vw, 5.4rem); }
+    .focus-card, .focus-card + .focus-card { padding: 28px 0; border-left: 0; min-height: unset; }
+    .focus-grid { grid-template-columns: 1fr; }
+  }
+
 </style>
