@@ -81,4 +81,34 @@ const { home } = es;
   .focus-link { display: inline-flex; gap: 12px; margin-top: 36px; font-size: 13px; font-weight: 700; color: var(--color-forest); }
   .focus-link:hover { color: var(--color-green); }
   @media (max-width: 700px) { .focus-grid { grid-template-columns: 1fr; } .focus-card { min-height: unset; } }
+
+  .hero {
+    isolation: isolate;
+    background-image: linear-gradient(90deg, rgb(10 27 18 / 82%) 0%, rgb(15 39 25 / 56%) 52%, rgb(15 39 25 / 20%) 100%), linear-gradient(0deg, rgb(10 27 18 / 36%), transparent 58%), url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=85');
+    background-size: cover;
+    background-position: center 48%;
+  }
+  .hero::before, .hero::after { border-color: rgb(240 241 220 / 18%); }
+  .hero-content { max-width: 1240px; }
+  .hero h1 { max-width: 780px; text-wrap: balance; text-shadow: 0 3px 28px rgb(0 0 0 / 18%); }
+  .hero-description { line-height: 1.75; }
+  .hero .btn-primary { box-shadow: 0 10px 26px rgb(0 0 0 / 15%); }
+  .hero-location { display: flex; align-items: center; gap: 9px; }
+  .hero-location::before { content: ''; display: inline-block; width: 26px; height: 1px; background: var(--color-sage); }
+  .intro { padding-block: clamp(80px, 11vw, 150px); }
+  .intro-grid { align-items: start; }
+  .intro-grid .section-kicker { max-width: 180px; line-height: 1.8; }
+  .intro .section-title { max-width: 720px; }
+  .intro-copy { line-height: 1.85; }
+  .focus { padding-block: clamp(72px, 9vw, 120px); }
+  .focus-card { transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
+  .focus-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-soft); background: var(--color-cream); }
+  .focus-card h3 { letter-spacing: -.02em; }
+  .focus-link { align-items: center; border-bottom: 1px solid rgb(24 61 43 / 25%); padding-bottom: 8px; }
+  @media (max-width: 700px) {
+    .hero { background-position: 58% center; }
+    .hero-shade { background: linear-gradient(90deg, rgb(12 35 23 / 50%), rgb(12 35 23 / 22%)); }
+    .hero-content { padding-top: 135px; }
+    .hero h1 { text-wrap: unset; }
+  }
 </style>
