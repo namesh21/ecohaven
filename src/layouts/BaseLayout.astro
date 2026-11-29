@@ -6,10 +6,12 @@ interface Props {
   description: string;
   lang?: 'en' | 'es';
   canonicalPath?: string;
+  alternatePath?: string;
 }
-const { title, description, lang = 'en', canonicalPath } = Astro.props;
+const { title, description, lang = 'en', canonicalPath, alternatePath: suppliedAlternatePath } = Astro.props;
 const canonicalUrl = canonicalPath && Astro.site ? new URL(canonicalPath, Astro.site) : undefined;
-const alternatePath = canonicalPath?.replace(/^\/(en|es)\//, (_match, locale) => locale === 'en' ? '/es/' : '/en/');
+const alternatePath = suppliedAlternatePath ?? canonicalPath?.replace(/^\/(en|es)\//, (_match, locale) => locale === 'en' ? '/es/' : '/en/');
+const organizationSchema = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Fundación EcoHaven International', alternateName: 'EcoHaven International', description: 'Colombian nonprofit foundation focused on environmental protection, conservation, and sustainable development.', address: { '@type': 'PostalAddress', addressCountry: 'CO', addressRegion: 'Santander' } };
 ---
 <!doctype html>
 <html lang={lang}>
@@ -29,6 +31,7 @@ const alternatePath = canonicalPath?.replace(/^\/(en|es)\//, (_match, locale) =>
         <link rel="alternate" hreflang="x-default" href={new URL(lang === 'en' ? canonicalPath : alternatePath, Astro.site)} />
       </>
     )}
+    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
     <slot name="head" />
   </head>
   <body><slot /></body>
