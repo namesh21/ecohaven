@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#183d2b"/>
+<circle cx="1030" cy="120" r="360" fill="none" stroke="#a6b78b" stroke-opacity=".15" stroke-width="2"/>
+<circle cx="1030" cy="120" r="260" fill="none" stroke="#a6b78b" stroke-opacity=".12" stroke-width="2"/>
+<path d="M700 630C780 420 900 245 1150 120" fill="none" stroke="#a6b78b" stroke-opacity=".2" stroke-width="2"/>
+<rect x="84" y="88" width="64" height="64" rx="18" fill="#a6b78b"/>
+<path d="M126 102C100 102 91 118 91 135c0 7 5 11 12 11 17 0 23-18 23-44Z" fill="#183d2b"/>
+<path d="M91 143c12-17 23-26 37-35" stroke="#f8f7f2" stroke-width="3" fill="none" stroke-linecap="round"/>
+<text x="84" y="250" font-family="Georgia,serif" font-size="86" fill="#f8f7f2">EcoHaven</text>
+<text x="87" y="310" font-family="Arial,sans-serif" font-size="26" letter-spacing="8" fill="#a6b78b">INTERNATIONAL</text>
+<path d="M88 364h150" stroke="#a6b78b" stroke-width="2"/>
+<text x="88" y="420" font-family="Arial,sans-serif" font-size="30" fill="#f8f7f2" opacity=".9">Conservation with responsibility.</text>
+<text x="88" y="474" font-family="Arial,sans-serif" font-size="24" fill="#f8f7f2" opacity=".66">Protect ecosystems. Restore landscapes.</text>
+<text x="88" y="512" font-family="Arial,sans-serif" font-size="24" fill="#f8f7f2" opacity=".66">Strengthen communities.</text>
+</svg>

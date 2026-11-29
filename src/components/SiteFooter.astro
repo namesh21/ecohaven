@@ -5,7 +5,7 @@ const { lang } = Astro.props;
 <footer class="site-footer">
   <div class="container footer-inner">
     <div>
-      <a class="footer-brand" href={lang === 'en' ? '/en/' : '/es/'}>EcoHaven International</a>
+      <a class="footer-brand" href={lang === 'en' ? '/en/' : '/'}>EcoHaven International</a>
       <p>{lang === 'en' ? 'Working towards thriving ecosystems and a sustainable future.' : 'Trabajamos por ecosistemas saludables y un futuro sostenible.'}</p>
     </div>
     <small>© {new Date().getFullYear()} EcoHaven International</small>
@@ -19,3 +19,4 @@ const { lang } = Astro.props;
   small { color: rgb(248 247 242 / 58%); }
   @media (max-width: 600px) { .footer-inner { align-items: start; flex-direction: column; } }
 </style>
+
