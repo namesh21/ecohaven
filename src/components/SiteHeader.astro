@@ -4,11 +4,11 @@ const { lang, alternateHref } = Astro.props;
 const copy = lang === 'en'
   ? { about: 'About us', projects: 'Projects', impact: 'Our impact', contact: 'Contact', donate: 'Support our mission', other: 'ES' }
   : { about: 'Quiénes somos', projects: 'Proyectos', impact: 'Nuestro impacto', contact: 'Contacto', donate: 'Apoya nuestra misión', other: 'EN' };
-const otherLanguage = alternateHref ?? (lang === 'en' ? '/es/' : '/en/');
+const otherLanguage = alternateHref ?? (lang === 'en' ? '/' : '/en/');
 ---
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href={lang === 'en' ? '/en/' : '/es/'} aria-label="EcoHaven International home">
+    <a class="brand" href={lang === 'en' ? '/en/' : '/'} aria-label="EcoHaven International home">
       <span class="brand-mark" aria-hidden="true">E</span>
       <span class="brand-name">EcoHaven <em>International</em></span>
     </a>
