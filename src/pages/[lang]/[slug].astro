@@ -131,8 +131,8 @@ const contentMap: Record<'en' | 'es', Record<string, PageContent>> = {
 
 export function getStaticPaths() {
   return [
-    ...Object.keys(contentMap.en).map((slug) => ({ params: { lang: 'en', slug } })),
-    ...Object.keys(contentMap.es).map((slug) => ({ params: { lang: 'es', slug } })),
+    ...['about', 'projects', 'impact', 'donate', 'contact'].map((slug) => ({ params: { lang: 'en', slug } })),
+    ...['nosotros', 'proyectos', 'impacto', 'donaciones', 'contacto'].map((slug) => ({ params: { lang: 'es', slug } })),
   ];
 }
 
