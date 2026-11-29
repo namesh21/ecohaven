@@ -10,7 +10,9 @@ interface Props {
 }
 const { title, description, lang = 'en', canonicalPath, alternatePath: suppliedAlternatePath } = Astro.props;
 const canonicalUrl = canonicalPath && Astro.site ? new URL(canonicalPath, Astro.site) : undefined;
-const alternatePath = suppliedAlternatePath ?? canonicalPath?.replace(/^\/(en|es)\//, (_match, locale) => locale === 'en' ? '/es/' : '/en/');
+const alternatePath = suppliedAlternatePath ?? canonicalPath?.replace(/^\/(en|es)\//, (_match, locale) => locale === 'en' ? '/' : '/en/');
+const spanishPath = lang === 'es' ? canonicalPath : alternatePath;
+const englishPath = lang === 'en' ? canonicalPath : alternatePath;
 const organizationSchema = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Fundación EcoHaven International', alternateName: 'EcoHaven International', description: 'Colombian nonprofit foundation focused on environmental protection, conservation, and sustainable development.', address: { '@type': 'PostalAddress', addressCountry: 'CO', addressRegion: 'Santander' } };
 ---
 <!doctype html>
@@ -35,9 +37,9 @@ const organizationSchema = { '@context': 'https://schema.org', '@type': 'Organiz
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     {canonicalPath && alternatePath && Astro.site && (
       <>
-        <link rel="alternate" hreflang="en" href={new URL('/', Astro.site)} />
-        <link rel="alternate" hreflang="es" href={new URL(lang === 'es' ? canonicalPath : alternatePath, Astro.site)} />
-        <link rel="alternate" hreflang="x-default" href={new URL(lang === 'en' ? canonicalPath : alternatePath, Astro.site)} />
+        {englishPath && <link rel="alternate" hreflang="en" href={new URL(englishPath, Astro.site)} />}
+        {spanishPath && <link rel="alternate" hreflang="es" href={new URL(spanishPath, Astro.site)} />}
+        {spanishPath && <link rel="alternate" hreflang="x-default" href={new URL(spanishPath, Astro.site)} />}
       </>
     )}
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
@@ -45,3 +47,4 @@ const organizationSchema = { '@context': 'https://schema.org', '@type': 'Organiz
   </head>
   <body><slot /></body>
 </html>
+

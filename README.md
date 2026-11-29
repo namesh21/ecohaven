@@ -3,10 +3,10 @@
 Bilingual institutional website for Fundación EcoHaven International, built with Astro.
 
 ## Languages
-- English: `/en/` (default)
-- Spanish: `/es/`
+- Spanish (default): `/`
+- English: `/en/`
 
-The root path redirects visitors to the English version.
+Visitors choose their language with the manual language selector. The site does not redirect by location or browser language.
 
 ## Development
 ```bash
@@ -22,4 +22,5 @@ npm run preview
 ```
 
 ## Project status
-This is the initial website foundation. Institutional figures, project outcomes, donation mechanisms, contact details, and legal/financial documents must be verified with the Foundation before publication.
+The homepage introduces EcoHaven's conservation purpose and community-centered approach. It does not claim unverified partners, project outcomes, impact figures, testimonials, or donation channels.
+
