@@ -150,3 +150,17 @@ const { home } = es;
   }
 
 </style>
+
+
+  /* EcoHaven visual direction — editorial, less template-like */
+  .field-note-image { min-height: 620px; background-position: 62% center; box-shadow: 0 24px 60px rgb(24 61 43 / 10%); }
+  .field-note-copy { padding-block: 24px; }
+  .field-note-copy .section-kicker { display: flex; align-items: center; gap: 12px; }
+  .field-note-copy .section-kicker::before { content: ''; display: block; width: 28px; height: 1px; background: var(--color-green); }
+  .field-note-copy .section-title { letter-spacing: -.045em; }
+  .focus-card { position: relative; overflow: hidden; }
+  .focus-card span { font-family: var(--font-heading); font-size: 15px; letter-spacing: 0; }
+  .focus-card h3 { max-width: 280px; font-size: clamp(1.7rem, 2.6vw, 2.25rem); }
+  .focus-card p { max-width: 340px; }
+  @media (max-width: 850px) { .field-note-image { min-height: 480px; } }
+  @media (max-width: 700px) { .field-note-image { min-height: 340px; } }
