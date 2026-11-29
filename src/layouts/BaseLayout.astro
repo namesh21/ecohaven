@@ -35,7 +35,7 @@ const organizationSchema = { '@context': 'https://schema.org', '@type': 'Organiz
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     {canonicalPath && alternatePath && Astro.site && (
       <>
-        <link rel="alternate" hreflang="en" href={new URL(lang === 'en' ? canonicalPath : alternatePath, Astro.site)} />
+        <link rel="alternate" hreflang="en" href={new URL('/', Astro.site)} />
         <link rel="alternate" hreflang="es" href={new URL(lang === 'es' ? canonicalPath : alternatePath, Astro.site)} />
         <link rel="alternate" hreflang="x-default" href={new URL(lang === 'en' ? canonicalPath : alternatePath, Astro.site)} />
       </>
