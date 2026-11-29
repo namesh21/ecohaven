@@ -1,10 +1,10 @@
 ---
-interface Props { lang: 'en' | 'es'; }
-const { lang } = Astro.props;
+interface Props { lang: 'en' | 'es'; alternateHref?: string; }
+const { lang, alternateHref } = Astro.props;
 const copy = lang === 'en'
   ? { about: 'About us', projects: 'Projects', impact: 'Our impact', contact: 'Contact', donate: 'Support our mission', other: 'ES' }
   : { about: 'Quiénes somos', projects: 'Proyectos', impact: 'Nuestro impacto', contact: 'Contacto', donate: 'Apoya nuestra misión', other: 'EN' };
-const otherLanguage = lang === 'en' ? '/es/' : '/en/';
+const otherLanguage = alternateHref ?? (lang === 'en' ? '/es/' : '/en/');
 ---
 <header class="site-header">
   <div class="container header-inner">
@@ -19,7 +19,7 @@ const otherLanguage = lang === 'en' ? '/es/' : '/en/';
       <a href={lang === 'en' ? '/en/contact/' : '/es/contacto/'}>{copy.contact}</a>
     </nav>
     <div class="header-actions">
-      <a class="language" href={otherLanguage} lang={lang === 'en' ? 'es' : 'en'}>{copy.other}</a>
+      <a class="language" href={otherLanguage} lang={lang === 'en' ? 'es' : 'en'} aria-label={lang === 'en' ? 'Switch to Spanish' : 'Switch to English'}>{copy.other}</a>
       <a class="header-donate" href={lang === 'en' ? '/en/donate/' : '/es/donaciones/'}>{copy.donate}</a>
     </div>
   </div>
