@@ -127,11 +127,13 @@ export function getStaticPaths() {
   ];
 }
 
-const { lang, slug } = Astro.params;
-const page = contentMap[lang][slug];
+const lang: 'en' | 'es' = Astro.params.lang === 'es' ? 'es' : 'en';
+const slug = Astro.params.slug ?? '';
+const page = contentMap[lang][slug as keyof typeof contentMap[typeof lang]];
 const isEnglish = lang === 'en';
 const pagePath = `/${lang}/${slug}/`;
-const pairedSlug = ({ about: 'nosotros', projects: 'proyectos', impact: 'impacto', donate: 'donaciones', contact: 'contacto', nosotros: 'about', proyectos: 'projects', impacto: 'impact', donaciones: 'donate', contacto: 'contact' })[slug];
+const pairedSlugs: Record<string, string> = { about: 'nosotros', projects: 'proyectos', impact: 'impacto', donate: 'donaciones', contact: 'contacto', nosotros: 'about', proyectos: 'projects', impacto: 'impact', donaciones: 'donate', contacto: 'contact' };
+const pairedSlug = pairedSlugs[slug];
 const pairedPath = `/${isEnglish ? 'es' : 'en'}/${pairedSlug}/`;
 ---
 <BaseLayout title={`${page.title} | EcoHaven International`} description={page.intro} lang={lang} canonicalPath={pagePath} alternatePath={pairedPath}>
@@ -146,7 +148,7 @@ const pairedPath = `/${isEnglish ? 'es' : 'en'}/${pairedSlug}/`;
     </section>
     <section class="page-content section">
       <div class="container content-grid">
-        {page.sections.map(([heading, body], index) => (
+        {page.sections.map(([heading, body], index: number) => (
           <article class="content-card">
             <span class="card-number">{String(index + 1).padStart(2, '0')}</span>
             <h2>{heading}</h2>
