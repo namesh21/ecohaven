@@ -28,11 +28,13 @@ const contentMap: Record<'en' | 'es', Record<string, PageContent>> = {
     projects: {
       title: 'Projects & initiatives',
       eyebrow: 'OUR WORK',
-      intro: 'Environmental action begins with practical initiatives and partnerships that help care for the places we share.',
+      intro: 'Environmental action means protecting ecosystems while strengthening the communities whose livelihoods depend on healthy land. Our approach connects conservation, restoration, local production, and practical partnerships.',
       sections: [
-        ['Native seed and nursery support', 'Supporting the availability and use of native seeds as part of environmental restoration and nursery initiatives.'],
-        ['Restoration of degraded areas', 'Encouraging activities that help recover degraded landscapes, protect soils, and support ecosystem resilience.'],
-        ['Environmental education', 'Promoting awareness and learning about biodiversity, conservation, and responsible use of natural resources.'],
+        ['Protect ecosystems', 'Supporting the protection of habitats, biodiversity, and the natural resources that sustain life.'],
+        ['Restore degraded landscapes', 'Encouraging restoration efforts that recover damaged environments, protect soils, and strengthen ecological resilience.'],
+        ['Community livelihoods', 'Working alongside rural communities to strengthen local crops, productive capacity, food security, and sustainable income—so families have viable alternatives and greater independence.'],
+        ['Coexist with nature', 'Recognizing that conservation must consider the realities of people who live and work within landscapes, and finding practical ways to reduce conflict and harm.'],
+        ['Manage environmental challenges', 'Facing complex environmental problems with responsible, evidence-informed approaches instead of ignoring their causes or consequences.'],
       ],
       cta: 'Learn about our mission', ctaHref: '/en/about/'
     },
@@ -85,11 +87,13 @@ const contentMap: Record<'en' | 'es', Record<string, PageContent>> = {
     proyectos: {
       title: 'Proyectos e iniciativas',
       eyebrow: 'NUESTRO TRABAJO',
-      intro: 'La acción ambiental comienza con iniciativas prácticas y alianzas que contribuyen al cuidado de los lugares que compartimos.',
+      intro: 'La acción ambiental también significa proteger los ecosistemas y fortalecer a las comunidades cuyos medios de vida dependen de la tierra. Conectamos conservación, restauración, producción local y alianzas prácticas.',
       sections: [
-        ['Semillas nativas y viveros', 'Apoyamos la disponibilidad y el uso de semillas nativas como parte de iniciativas de restauración ambiental y viveros.'],
-        ['Restauración de áreas degradadas', 'Promovemos actividades que contribuyan a recuperar paisajes degradados, proteger suelos y fortalecer la resiliencia de los ecosistemas.'],
-        ['Educación ambiental', 'Fomentamos la sensibilización y el aprendizaje sobre biodiversidad, conservación y uso responsable de los recursos naturales.'],
+        ['Proteger ecosistemas', 'Contribuir a la protección de hábitats, biodiversidad y recursos naturales que sostienen la vida.'],
+        ['Restaurar paisajes degradados', 'Impulsar iniciativas de restauración que recuperen ambientes dañados, protejan los suelos y fortalezcan la resiliencia ecológica.'],
+        ['Medios de vida comunitarios', 'Trabajar junto a comunidades campesinas para fortalecer cultivos locales, capacidad productiva, seguridad alimentaria e ingresos sostenibles, ampliando alternativas y autonomía.'],
+        ['Convivir con la naturaleza', 'Reconocer las realidades de quienes viven y trabajan en los territorios y buscar formas prácticas de reducir conflictos e impactos.'],
+        ['Gestionar desafíos ambientales', 'Enfrentar problemas ambientales complejos con responsabilidad y enfoques basados en evidencia, sin ignorar sus causas ni consecuencias.'],
       ],
       cta: 'Conoce nuestra misión', ctaHref: '/es/nosotros/'
     },
@@ -180,7 +184,7 @@ const pairedPath = `/${isEnglish ? 'es' : 'en'}/${pairedSlug}/`;
   .page-intro { max-width: 700px; color: rgb(248 247 242 / 78%); font-size: clamp(16px, 2vw, 20px); }
   .page-content { background: var(--color-cream); }
   .content-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .content-card { min-height: 290px; padding: 32px; border: 1px solid rgb(24 61 43 / 12%); border-radius: var(--radius-md); background: #fff; }
+  .content-card { min-height: 290px; padding: 32px; border: 1px solid rgb(24 61 43 / 12%); border-radius: var(--radius-md); background: #fff; transition: transform .25s ease, box-shadow .25s ease; }\n  .content-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
   .card-number { color: var(--color-green); font-size: 11px; letter-spacing: .18em; }
   h2 { margin: 30px 0 12px; font-family: var(--font-heading); font-size: 28px; font-weight: 400; line-height: 1.15; }
   .content-card p { margin: 0; color: var(--color-gray); font-size: 15px; }
