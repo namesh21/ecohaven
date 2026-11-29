@@ -1,0 +1,45 @@
+---
+interface Props { lang: 'en' | 'es'; alternateHref?: string; }
+const { lang, alternateHref } = Astro.props;
+const copy = lang === 'en'
+  ? { about: 'About us', projects: 'Projects', impact: 'Our impact', contact: 'Contact', donate: 'Support our mission', other: 'ES' }
+  : { about: 'Quiénes somos', projects: 'Proyectos', impact: 'Nuestro impacto', contact: 'Contacto', donate: 'Apoya nuestra misión', other: 'EN' };
+const otherLanguage = alternateHref ?? (lang === 'en' ? '/es/' : '/en/');
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={lang === 'en' ? '/en/' : '/es/'} aria-label="EcoHaven International home">
+      <span class="brand-mark" aria-hidden="true">E</span>
+      <span class="brand-name">EcoHaven <em>International</em></span>
+    </a>
+    <nav aria-label={lang === 'en' ? 'Main navigation' : 'Navegación principal'}>
+      <a href={lang === 'en' ? '/en/about/' : '/es/nosotros/'}>{copy.about}</a>
+      <a href={lang === 'en' ? '/en/projects/' : '/es/proyectos/'}>{copy.projects}</a>
+      <a href={lang === 'en' ? '/en/impact/' : '/es/impacto/'}>{copy.impact}</a>
+      <a href={lang === 'en' ? '/en/contact/' : '/es/contacto/'}>{copy.contact}</a>
+    </nav>
+    <div class="header-actions">
+      <a class="language" href={otherLanguage} lang={lang === 'en' ? 'es' : 'en'} aria-label={lang === 'en' ? 'Switch to Spanish' : 'Switch to English'}>{copy.other}</a>
+      <a class="header-donate" href={lang === 'en' ? '/en/donate/' : '/es/donaciones/'}>{copy.donate}</a>
+    </div>
+  </div>
+</header>
+<style>
+  .site-header { position: absolute; inset: 0 0 auto; z-index: 2; color: var(--color-cream); }
+  .header-inner { min-height: 92px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
+  .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--color-sage); border-radius: 50%; color: var(--color-sage); font-family: var(--font-heading); font-size: 23px; }
+  .brand-name { font-size: 15px; font-weight: 700; letter-spacing: .02em; }
+  .brand-name em { display: block; font-size: 10px; font-style: normal; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; opacity: .72; }
+  nav, .header-actions { display: flex; align-items: center; gap: clamp(14px, 2vw, 30px); }
+  nav a, .language { font-size: 12px; color: rgb(248 247 242 / 82%); }
+  nav a:hover, .language:hover { color: var(--color-sage); }
+  .header-donate { padding: 11px 17px; border: 1px solid rgb(248 247 242 / 45%); border-radius: 999px; font-size: 12px; }
+  .header-donate:hover { background: var(--color-cream); color: var(--color-forest); }
+  @media (max-width: 850px) {
+    .header-inner { min-height: 78px; flex-wrap: wrap; padding-block: 16px; }
+    nav { order: 3; width: 100%; justify-content: space-between; }
+    nav a { font-size: 11px; }
+    .header-donate { display: none; }
+  }
+</style>
