@@ -1,22 +1,45 @@
 ---
-interface Props { lang: 'en' | 'es'; }
-const { lang } = Astro.props;
+import { getDict, waLink, type Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+const t = getDict(lang);
 ---
+
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <div>
-      <a class="footer-brand" href={lang === 'en' ? '/en/' : '/'}>EcoHaven International</a>
-      <p>{lang === 'en' ? 'Working towards thriving ecosystems and a sustainable future.' : 'Trabajamos por ecosistemas saludables y un futuro sostenible.'}</p>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-title">{t.footer.aboutTitle}</div>
+        <p class="footer-about">{t.footer.aboutText}</p>
+        <p class="footer-registry">{t.org.registry}</p>
+      </div>
+
+      <div>
+        <div class="footer-title">{t.footer.linksTitle}</div>
+        <ul class="footer-links">
+          {t.footer.links.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-title">{t.footer.contactTitle}</div>
+        <ul class="footer-links">
+          <li>{t.org.address}</li>
+          <li><a href={`mailto:${t.org.email}`} data-track="email_click" data-track-location="footer">{t.org.email}</a></li>
+          <li><a href={waLink(lang)} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="footer">WhatsApp {t.org.phone}</a></li>
+        </ul>
+      </div>
     </div>
-    <small>© {new Date().getFullYear()} EcoHaven International</small>
+
+    <div class="footer-bottom">
+      <span>{t.footer.copyright}</span>
+      <span>{t.org.supervision}</span>
+    </div>
   </div>
 </footer>
-<style>
-  .site-footer { padding-block: 38px; background: #122d20; color: var(--color-cream); }
-  .footer-inner { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
-  .footer-brand { font-family: var(--font-heading); font-size: 23px; }
-  p { max-width: 420px; margin: 8px 0 0; color: rgb(248 247 242 / 68%); font-size: 13px; }
-  small { color: rgb(248 247 242 / 58%); }
-  @media (max-width: 600px) { .footer-inner { align-items: start; flex-direction: column; } }
-</style>
-

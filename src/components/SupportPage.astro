@@ -1,0 +1,59 @@
+---
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import { getDict, waLink, type Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+const t = getDict(lang);
+const s = t.support;
+const mailto = `mailto:${t.org.email}?subject=${encodeURIComponent(s.emailSubject)}`;
+---
+<SiteHeader lang={lang} alternateHref={lang === 'en' ? '/es/donaciones/' : '/en/donate/'} />
+<main>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow eyebrow--light">{s.eyebrow}</span>
+    <h1>{s.title}</h1>
+    <p>{s.intro}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="ways-grid">
+      {s.ways.map((way, i) => (
+        <article class="way-card">
+          <span class="pillar-row__num">{String(i + 1).padStart(2, '0')}</span>
+          <h2>{way.title}</h2>
+          <p>{way.desc}</p>
+          {way.kind === 'whatsapp' ? (
+            <a href={waLink(lang)} target="_blank" rel="noopener" class="btn btn--primary" data-track="donate_whatsapp" data-track-location={`support_${i + 1}`}>{way.cta} ↗</a>
+          ) : (
+            <a href={mailto} class="btn btn--outline-dark" data-track="donate_email" data-track-location={`support_${i + 1}`}>{way.cta} ↗</a>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section section--forest">
+  <div class="container governance-grid">
+    <div>
+      <span class="eyebrow eyebrow--light">{t.governance.eyebrow}</span>
+      <h2>{s.trustTitle}</h2>
+    </div>
+    <div class="gov-card">
+      <ul class="trust-list">
+        {s.trust.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+<SiteFooter lang={lang} />

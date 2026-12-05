@@ -50,17 +50,6 @@ const contentMap: Record<'en' | 'es', Record<string, PageContent>> = {
       ],
       cta: 'View our projects', ctaHref: '/en/projects/'
     },
-    donate: {
-      title: 'Support our mission',
-      eyebrow: 'BE PART OF THE CHANGE',
-      intro: 'Your support can help environmental initiatives, restoration activities, education, and partnerships grow.',
-      sections: [
-        ['Support with care', 'We are preparing donation channels and information to make contributions clear, secure, and transparent.'],
-        ['Partner with us', 'Organizations and individuals can also support through expertise, materials, volunteering, and collaborative projects.'],
-        ['Accountability', 'Before donations open, we will publish verified information about contribution methods and how resources are used.'],
-      ],
-      cta: 'Contact us to collaborate', ctaHref: '/en/contact/'
-    },
     contact: {
       title: 'Let’s work together',
       eyebrow: 'CONTACT ECOHAVEN',
@@ -110,17 +99,6 @@ const contentMap: Record<'en' | 'es', Record<string, PageContent>> = {
       ],
       cta: 'Ver proyectos', ctaHref: '/es/proyectos/'
     },
-    donaciones: {
-      title: 'Apoya nuestra misión',
-      eyebrow: 'SÉ PARTE DEL CAMBIO',
-      intro: 'Tu apoyo puede contribuir al crecimiento de iniciativas ambientales, actividades de restauración, educación y alianzas.',
-      sections: [
-        ['Apoyo responsable', 'Estamos preparando canales e información para que las contribuciones sean claras, seguras y transparentes.'],
-        ['Construye alianzas', 'Personas y organizaciones también pueden contribuir con conocimientos, materiales, voluntariado y proyectos conjuntos.'],
-        ['Rendición de cuentas', 'Antes de habilitar donaciones, publicaremos información verificada sobre los métodos de contribución y el uso de los recursos.'],
-      ],
-      cta: 'Contáctanos para colaborar', ctaHref: '/es/contacto/'
-    },
     contacto: {
       title: 'Trabajemos juntos',
       eyebrow: 'CONTACTO ECOHAVEN',
@@ -137,8 +115,8 @@ const contentMap: Record<'en' | 'es', Record<string, PageContent>> = {
 
 export function getStaticPaths() {
   return [
-    ...['about', 'projects', 'impact', 'donate', 'contact'].map((slug) => ({ params: { lang: 'en', slug } })),
-    ...['nosotros', 'proyectos', 'impacto', 'donaciones', 'contacto'].map((slug) => ({ params: { lang: 'es', slug } })),
+    ...['about', 'projects', 'impact', 'contact'].map((slug) => ({ params: { lang: 'en', slug } })),
+    ...['nosotros', 'proyectos', 'impacto', 'contacto'].map((slug) => ({ params: { lang: 'es', slug } })),
   ];
 }
 
@@ -173,14 +151,14 @@ const pairedPath = `/${isEnglish ? 'es' : 'en'}/${pairedSlug}/`;
         ))}
       </div>
       <div class="container page-cta">
-        <a class="btn btn-primary" href={page.ctaHref}>{page.cta}<span aria-hidden="true">↗</span></a>
+        <a class="btn btn--primary" href={page.ctaHref}>{page.cta}<span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
   <SiteFooter lang={lang} />
 </BaseLayout>
 <style>
-  .page-hero { padding: 180px 0 110px; background: radial-gradient(ellipse at 80% 25%, #527b50 0%, #294c36 40%, #183d2b 78%); color: var(--color-cream); }
+  .page-hero { padding: 110px 0 90px; background: radial-gradient(ellipse at 80% 25%, #527b50 0%, #294c36 40%, #183d2b 78%); color: var(--color-cream); }
   .eyebrow { color: var(--color-sage); font-size: 11px; font-weight: 700; letter-spacing: .22em; }
   h1 { max-width: 900px; margin: 24px 0; font-family: var(--font-heading); font-size: clamp(3.2rem, 7vw, 6.3rem); font-weight: 400; line-height: 1; letter-spacing: -.04em; }
   .page-intro { max-width: 700px; color: rgb(248 247 242 / 78%); font-size: clamp(16px, 2vw, 20px); }
@@ -191,5 +169,5 @@ const pairedPath = `/${isEnglish ? 'es' : 'en'}/${pairedSlug}/`;
   h2 { margin: 30px 0 12px; font-family: var(--font-heading); font-size: 28px; font-weight: 400; line-height: 1.15; }
   .content-card p { margin: 0; color: var(--color-gray); font-size: 15px; }
   .page-cta { margin-top: 42px; }
-  @media (max-width: 800px) { .content-grid { grid-template-columns: 1fr; } .content-card { min-height: unset; } .page-hero { padding: 150px 0 80px; } }
+  @media (max-width: 800px) { .content-grid { grid-template-columns: 1fr; } .content-card { min-height: unset; } .page-hero { padding: 80px 0 64px; } }
 </style>

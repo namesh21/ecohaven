@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Homepage from '../components/Homepage.astro';
 import { es } from '../i18n/es';
 ---
-<BaseLayout title="EcoHaven International | Restauramos la naturaleza, construimos un futuro sostenible" description={es.home.description} lang="es" canonicalPath="/" alternatePath="/en/">
+<BaseLayout title={`${es.org.name} — ${es.org.tagline}`} description={es.hero.subtitle} lang="es" canonicalPath="/" alternatePath="/en/">
   <Homepage lang="es" />
 </BaseLayout>
-

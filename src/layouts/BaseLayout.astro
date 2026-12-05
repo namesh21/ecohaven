@@ -13,7 +13,21 @@ const canonicalUrl = canonicalPath && Astro.site ? new URL(canonicalPath, Astro.
 const alternatePath = suppliedAlternatePath ?? canonicalPath?.replace(/^\/(en|es)\//, (_match, locale) => locale === 'en' ? '/' : '/en/');
 const spanishPath = lang === 'es' ? canonicalPath : alternatePath;
 const englishPath = lang === 'en' ? canonicalPath : alternatePath;
-const organizationSchema = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Fundación EcoHaven International', alternateName: 'EcoHaven International', description: 'Colombian nonprofit foundation focused on environmental protection, conservation, and sustainable development.', address: { '@type': 'PostalAddress', addressCountry: 'CO', addressRegion: 'Santander' } };
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  name: 'Fundación EcoHaven International',
+  alternateName: 'EcoHaven International (EH-I)',
+  description: 'Colombian nonprofit foundation working on ecological restoration, native-species reforestation, environmental education and agroecology with rural communities.',
+  url: Astro.site?.href,
+  email: 'ecohaveninternational@gmail.com',
+  telephone: '+57 310 296 9949',
+  foundingDate: '2024-07-22',
+  taxID: '901.856.014-5',
+  nonprofitStatus: 'Nonprofit',
+  address: { '@type': 'PostalAddress', streetAddress: 'Carrera 15A # 57A-105, Barrio El Reposo', addressLocality: 'Floridablanca', addressRegion: 'Santander', addressCountry: 'CO' },
+  areaServed: ['Santander', 'Putumayo', 'Huila'],
+};
 ---
 <!doctype html>
 <html lang={lang}>
@@ -30,10 +44,13 @@ const organizationSchema = { '@context': 'https://schema.org', '@type': 'Organiz
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL("/social-card.svg", Astro.url).href} />
-    <meta name="theme-color" content="#183d2b" />
+    <meta name="theme-color" content="#0d261b" />
     <meta name="robots" content="index, follow" />
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     {canonicalPath && alternatePath && Astro.site && (
       <>
@@ -45,6 +62,20 @@ const organizationSchema = { '@context': 'https://schema.org', '@type': 'Organiz
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
     <slot name="head" />
   </head>
-  <body><slot /></body>
+  <body>
+    <slot />
+    <script>
+      // Eventos de conversão: vão para o GA4 se o gtag estiver instalado (ou para o dataLayer, se houver GTM).
+      document.addEventListener('click', (event) => {
+        const el = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-track]');
+        if (!el) return;
+        const name = el.dataset.track!;
+        const params = { link_location: el.dataset.trackLocation ?? '', link_url: el.getAttribute('href') ?? '' };
+        const w = window as unknown as { gtag?: (...a: unknown[]) => void; dataLayer?: unknown[] };
+        if (typeof w.gtag === 'function') w.gtag('event', name, params);
+        else if (Array.isArray(w.dataLayer)) w.dataLayer.push({ event: name, ...params });
+      });
+    </script>
+  </body>
 </html>
 

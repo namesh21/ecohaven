@@ -1,40 +1,42 @@
 :root {
-  color-scheme: light;
-  /* Core palette */
-  --color-forest: #183d2b;
-  --color-forest-light: #24543b;
-  --color-green: #527b50;
-  --color-sage: #a6b78b;
-  --color-sage-light: #d6ddcd;
-  --color-sand: #e9e4d5;
-  --color-cream: #f8f7f2;
-  --color-white: #fff;
-  --color-dark: #1c2420;
-  --color-gray: #66706a;
-  --color-gray-light: #d8dcd5;
-  /* Typography */
-  --font-heading: Georgia, 'Times New Roman', serif;
-  --font-body: Arial, Helvetica, sans-serif;
-  --font-label: var(--font-body);
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  /* Layout */
-  --container-width: 1200px;
-  --container-wide: 1400px;
-  --page-padding: 24px;
-  --section-space: clamp(72px, 9vw, 128px);
-  --section-space-small: clamp(48px, 6vw, 88px);
-  /* Shape and elevation */
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
+  /* Paleta Institucional de Alto Contraste */
+  --color-ink: #111513;
+  --color-ink-soft: #1d2420;
+  --color-forest: #0d261b;
+  --color-forest-light: #193f2d;
+  --color-paper: #f5f4ef;
+  --color-sand: #e6e1d3;
+  --color-white: #ffffff;
+
+  /* Cor de Urgência / Ação (Estilo Greenpeace / NatGeo) */
+  --color-accent: #d95d24;
+  --color-accent-hover: #b84917;
+  --color-sage: #7d966c;
+  --color-muted: #535e58;
+  --color-border: #d0d5ce;
+  --color-border-dark: rgba(245, 244, 239, 0.16);
+
+  /* Tipografia Editorial + Técnica */
+  --font-heading: 'Fraunces', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Escala e Layout */
+  --container-max: 1200px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
   --radius-pill: 999px;
-  --shadow-soft: 0 10px 30px rgb(24 61 43 / 8%);
-  --shadow-card: 0 18px 44px rgb(24 61 43 / 10%);
-  /* Motion */
-  --ease-standard: cubic-bezier(.2, .7, .2, 1);
-  --duration-fast: 180ms;
-  --duration-standard: 260ms;
+  --transition: 0.2s ease;
+}
+
+/* Aliases para as páginas internas existentes ([lang]/[slug].astro) */
+:root {
+  --color-cream: var(--color-paper);
+  --color-green: var(--color-forest-light);
+  --color-gray: var(--color-muted);
+  --color-dark: var(--color-ink);
+  --radius-lg: 16px;
+  --shadow-soft: 0 10px 30px rgb(13 38 27 / 8%);
+  --shadow-card: 0 18px 44px rgb(13 38 27 / 10%);
+  --section-space: clamp(72px, 9vw, 128px);
 }
