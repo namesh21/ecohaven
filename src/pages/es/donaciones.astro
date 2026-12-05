@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SupportPage from '../../components/SupportPage.astro';
+import { es } from '../../i18n/es';
+---
+<BaseLayout title={`${es.support.metaTitle} | ${es.org.name}`} description={es.support.metaDescription} lang="es" canonicalPath="/es/donaciones/" alternatePath="/en/donate/">
+  <SupportPage lang="es" />
+</BaseLayout>

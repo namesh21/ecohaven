@@ -1,205 +1,155 @@
 ---
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
+import { getDict, waLink, type Lang } from '../i18n';
 
-interface Props { lang: 'es' | 'en'; }
-const { lang } = Astro.props;
-const english = lang === 'en';
-const copy = english ? {
-  eyebrow: 'A living future, rooted in nature',
-  title: 'A future where nature and people thrive together.',
-  description: 'EcoHaven International works to protect ecosystems, restore degraded landscapes, and support sustainable development alongside the communities who call them home.',
-  primary: 'Explore our work', secondary: 'Our approach', place: 'COLOMBIA · ENVIRONMENTAL CONSERVATION',
-  statementLabel: 'A shared responsibility', statement: 'A living planet is our greatest legacy.',
-  statementText: 'Lasting environmental progress begins with a simple truth: the well-being of people and the health of the land are deeply connected.',
-  storyLabel: 'Conservation with communities', storyTitle: 'The future of a landscape is shaped by everyone who depends on it.',
-  storyText: 'We believe conservation is stronger when it listens to local knowledge, protects the ecosystems that sustain life, and creates space for rural communities to strengthen their livelihoods.',
-  learn: 'Meet EcoHaven', focusLabel: 'What guides our work', focusTitle: 'Care for nature, in action.',
-  focus: [ ['01', 'Protect ecosystems', 'Contribute to the protection of biodiversity and the natural resources that sustain life.'], ['02', 'Restore landscapes', 'Support efforts to help degraded environments recover and build ecological resilience.'], ['03', 'Strengthen livelihoods', 'Stand with rural communities as local production, food security, and sustainable income grow alongside conservation.'] ],
-  closingLabel: 'A future worth growing', closingTitle: 'Healthy landscapes. Resilient communities.', closingText: 'Discover the values and ideas behind our commitment to a living planet.', closingCta: 'Our mission', closeImage: 'A green forest canopy in soft morning light', heroAlt: 'Sunlight filtering through a dense forest canopy'
-} : {
-  eyebrow: 'Un futuro vivo, arraigado en la naturaleza',
-  title: 'Un futuro donde la naturaleza y las personas prosperan juntas.',
-  description: 'EcoHaven International trabaja para proteger los ecosistemas, restaurar paisajes degradados y promover el desarrollo sostenible junto a las comunidades que los habitan.',
-  primary: 'Conoce nuestro trabajo', secondary: 'Nuestro enfoque', place: 'COLOMBIA · CONSERVACIÓN AMBIENTAL',
-  statementLabel: 'Una responsabilidad compartida', statement: 'Un planeta vivo es nuestro mayor legado.',
-  statementText: 'El progreso ambiental duradero parte de una verdad sencilla: el bienestar de las personas y la salud del territorio están profundamente conectados.',
-  storyLabel: 'Conservación con las comunidades', storyTitle: 'El futuro de un territorio también se construye con quienes dependen de él.',
-  storyText: 'Creemos que la conservación se fortalece cuando escucha los saberes locales, protege los ecosistemas que sostienen la vida y permite que las comunidades campesinas fortalezcan sus medios de vida.',
-  learn: 'Conoce EcoHaven', focusLabel: 'Lo que guía nuestro trabajo', focusTitle: 'Cuidar la naturaleza, con acciones.',
-  focus: [ ['01', 'Proteger ecosistemas', 'Contribuir a la protección de la biodiversidad y los recursos naturales que sostienen la vida.'], ['02', 'Restaurar paisajes', 'Apoyar iniciativas para recuperar ambientes degradados y fortalecer la resiliencia ecológica.'], ['03', 'Fortalecer medios de vida', 'Acompañar a las comunidades campesinas para que la producción local, la seguridad alimentaria y los ingresos sostenibles crezcan junto con la conservación.'] ],
-  closingLabel: 'Un futuro que merece crecer', closingTitle: 'Territorios saludables. Comunidades resilientes.', closingText: 'Descubre los valores y las ideas que inspiran nuestro compromiso con un planeta vivo.', closingCta: 'Nuestra misión', closeImage: 'Bosque tropical visto desde una ladera verde', heroAlt: 'Luz de la mañana entre las copas de un bosque denso'
-};
-const paths = english
-  ? { projects: '/en/projects/', about: '/en/about/' }
-  : { projects: '/es/proyectos/', about: '/es/nosotros/' };
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+const t = getDict(lang);
 ---
-<SiteHeader lang={lang} />
+<SiteHeader lang={lang} alternateHref={lang === 'en' ? '/' : '/en/'} />
 <main>
-  <section class="home-hero" aria-labelledby="home-title">
-    <img class="hero-photo" src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2400&q=88" alt={copy.heroAlt} fetchpriority="high" />
-    <div class="hero-overlay"></div>
-    <div class="hero-inner container-wide">
-      <div class="hero-copy">
-        <p class="hero-eyebrow">{copy.eyebrow}</p>
-        <h1 id="home-title">{copy.title}</h1>
-        <p class="hero-description">{copy.description}</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href={paths.projects}>{copy.primary}<span aria-hidden="true">↗</span></a>
-          <a class="hero-text-link" href="#approach">{copy.secondary}<span aria-hidden="true">↓</span></a>
+
+<section class="home-hero">
+  <div class="container">
+    <div class="home-hero__content">
+      <span class="eyebrow eyebrow--light">{t.hero.eyebrow}</span>
+      <h1>{t.hero.title}</h1>
+      <p>{t.hero.subtitle}</p>
+      <div class="home-hero__ctas">
+        <a href="#raices" class="btn btn--primary">{t.hero.primaryCta} ↓</a>
+        <a href="#proyectos" class="btn btn--outline-light">{t.hero.secondaryCta} ↓</a>
+      </div>
+    </div>
+
+    <div class="home-hero__meta">
+      <span>{t.hero.metaLeft}</span>
+      <span>{t.hero.metaRight}</span>
+    </div>
+  </div>
+</section>
+
+<section class="metrics-bar" aria-label="Impact">
+  <div class="container metrics-grid">
+    {t.metrics.map((item) => (
+      <div class="metric-item">
+        <div class="metric-item__value">{item.value}</div>
+        <div class="metric-item__label">{item.label}</div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<section id="proyectos" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">{t.projectsSection.eyebrow}</span>
+        <h2>{t.projectsSection.title}</h2>
+      </div>
+      <p>{t.projectsSection.subtitle}</p>
+    </div>
+
+    <div class="projects-grid">
+      {t.projectsSection.items.map((project) => (
+        <article class="project-card">
+          <div class="project-card__media project-card__media--graphic" role="img" aria-label={t.projectsSection.photoNote}>
+            <span class="project-card__figure">{project.visual}</span>
+            <span class="project-card__tag">{project.tag}</span>
+            <span class="project-card__note">{t.projectsSection.photoNote}</span>
+          </div>
+          <div class="project-card__body">
+            <span class="project-card__loc">{project.location}</span>
+            <h3>{project.title}</h3>
+            <p>{project.description}</p>
+            <div class="project-card__proof">{project.proof}</div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="raices" class="section section--sand">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">{t.program.eyebrow}</span>
+        <h2>{t.program.title}</h2>
+      </div>
+      <p>{t.program.intro}</p>
+    </div>
+
+    <h3 class="subhead">{t.program.modelTitle}</h3>
+    <div class="pillars-list">
+      {t.program.model.map((step) => (
+        <div class="pillar-row">
+          <span class="pillar-row__num">{step.num}</span>
+          <h3>{step.title}</h3>
+          <p>{step.desc}</p>
         </div>
-      </div>
-      <p class="hero-caption"><span></span>{copy.place}</p>
+      ))}
     </div>
-    <span class="hero-figure" aria-hidden="true">01 <i>—</i> 04</span>
-  </section>
 
-  <section class="home-statement section" aria-labelledby="statement-title">
-    <div class="container statement-layout">
-      <p class="section-kicker">{copy.statementLabel}</p>
-      <div class="statement-body">
-        <h2 id="statement-title">{copy.statement}</h2>
-        <p>{copy.statementText}</p>
+    <div class="program-grid">
+      <div class="goal-card">
+        <span class="eyebrow">{t.program.goalLabel}</span>
+        <div class="goal-card__value">{t.program.goal}</div>
+        <p>{t.program.goalNote}</p>
       </div>
-      <span class="statement-mark" aria-hidden="true">E</span>
-    </div>
-  </section>
-
-  <section class="home-story" id="approach" aria-labelledby="story-title">
-    <div class="story-image-wrap">
-      <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1500&q=85" alt={copy.closeImage} loading="lazy" />
-      <span class="image-note">{english ? 'The living landscape' : 'El territorio vivo'}</span>
-    </div>
-    <div class="story-copy">
-      <p class="section-kicker">{copy.storyLabel}</p>
-      <h2 id="story-title">{copy.storyTitle}</h2>
-      <p class="story-description">{copy.storyText}</p>
-      <a class="editorial-link" href={paths.about}>{copy.learn}<span aria-hidden="true">↗</span></a>
-    </div>
-  </section>
-
-  <section class="home-focus section" aria-labelledby="focus-title">
-    <div class="container">
-      <div class="focus-heading">
-        <p class="section-kicker">{copy.focusLabel}</p>
-        <h2 id="focus-title">{copy.focusTitle}</h2>
+      <div class="ladder">
+        <span class="eyebrow">{t.program.ladderTitle}</span>
+        <ul>
+          {t.program.ladder.map((step) => (
+            <li>
+              <strong>{step.amount}</strong>
+              <span>{step.desc}</span>
+            </li>
+          ))}
+        </ul>
+        <a href={t.nav.support} class="btn btn--primary" data-track="support_click" data-track-location="program">{t.program.cta} ↗</a>
       </div>
-      <div class="focus-list">
-        {copy.focus.map(([number, title, description]) => (
-          <article class="focus-row">
-            <span class="focus-number">{number}</span>
-            <h3>{title}</h3>
-            <p>{description}</p>
-            <span class="focus-arrow" aria-hidden="true">↗</span>
-          </article>
+    </div>
+  </div>
+</section>
+
+<section id="transparencia" class="section section--forest">
+  <div class="container governance-grid">
+    <div>
+      <span class="eyebrow eyebrow--light">{t.governance.eyebrow}</span>
+      <h2>{t.governance.title}</h2>
+      <p class="governance-sub">{t.governance.subtitle}</p>
+    </div>
+
+    <div class="gov-card">
+      <ul class="gov-list">
+        {t.governance.records.map((rec) => (
+          <li>
+            <span>{rec.label}</span>
+            <strong>{rec.value}</strong>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="home-close" aria-labelledby="closing-title">
-    <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=85" alt="" loading="lazy" />
-    <div class="close-overlay"></div>
-    <div class="container close-content">
-      <p class="section-kicker">{copy.closingLabel}</p>
-      <h2 id="closing-title">{copy.closingTitle}</h2>
-      <p>{copy.closingText}</p>
-      <a class="btn btn-primary" href={paths.about}>{copy.closingCta}<span aria-hidden="true">↗</span></a>
+<section id="contacto" class="cta-band">
+  <div class="container cta-band__inner">
+    <div>
+      <span class="eyebrow eyebrow--light">{t.cta.eyebrow}</span>
+      <h2>{t.cta.title}</h2>
     </div>
-  </section>
+    <div class="cta-band__actions">
+      <a href={t.nav.support} class="btn btn--primary" data-track="support_click" data-track-location="cta_band">{t.cta.primary} ↗</a>
+      <a href={waLink(lang)} target="_blank" rel="noopener" class="btn btn--outline-light" data-track="whatsapp_click" data-track-location="cta_band">
+        {t.cta.whatsapp}
+      </a>
+    </div>
+  </div>
+</section>
 </main>
 <SiteFooter lang={lang} />
-
-<style>
-  .home-hero { position: relative; isolation: isolate; min-height: min(900px, 100svh); display: flex; align-items: end; overflow: hidden; color: var(--color-cream); background: var(--color-forest); }
-  .hero-photo, .home-close > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-  .hero-photo { object-position: center 55%; animation: hero-arrive 1.2s ease-out both; }
-  .hero-overlay { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(12 29 20 / 82%) 0%, rgb(15 36 25 / 65%) 42%, rgb(15 36 25 / 14%) 100%), linear-gradient(0deg, rgb(9 26 18 / 48%), transparent 65%); }
-  .hero-inner { position: relative; display: flex; justify-content: space-between; align-items: end; gap: 40px; padding-block: 210px 72px; }
-  .hero-copy { max-width: 850px; }
-  .hero-eyebrow, .section-kicker { margin: 0; color: var(--color-sage); font-size: 11px; font-weight: 700; letter-spacing: .2em; line-height: 1.6; text-transform: uppercase; }
-  .hero-eyebrow { display: flex; align-items: center; gap: 13px; }
-  .hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--color-sage); }
-  .home-hero h1 { max-width: 850px; margin: 28px 0 22px; font: 400 clamp(3.5rem, 8.4vw, 8rem)/.96 var(--font-heading); letter-spacing: -.055em; text-wrap: balance; }
-  .hero-description { max-width: 580px; margin: 0; color: rgb(248 247 242 / 84%); font-size: clamp(15px, 1.45vw, 18px); line-height: 1.8; }
-  .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 30px; margin-top: 32px; }
-  .hero-actions .btn { padding: 14px 23px; }
-  .hero-text-link { display: inline-flex; align-items: center; gap: 12px; color: var(--color-cream); font-size: 13px; }
-  .hero-text-link span { color: var(--color-sage); }
-  .hero-caption { display: flex; align-items: center; gap: 11px; margin: 0 0 8px; color: rgb(248 247 242 / 65%); font-size: 9px; letter-spacing: .16em; }
-  .hero-caption span { width: 26px; height: 1px; background: var(--color-sage); }
-  .hero-figure { position: absolute; right: 4.2%; top: 50%; color: rgb(248 247 242 / 65%); font: 14px var(--font-heading); writing-mode: vertical-rl; letter-spacing: .15em; }
-  .hero-figure i { color: var(--color-sage); font-style: normal; }
-  .home-statement { position: relative; overflow: hidden; background: var(--color-cream); padding-block: clamp(88px, 12vw, 165px); }
-  .statement-layout { position: relative; display: grid; grid-template-columns: .65fr 1.35fr; gap: 7vw; }
-  .statement-layout .section-kicker { padding-top: 14px; color: var(--color-green); }
-  .statement-body h2 { max-width: 850px; margin: 0; color: var(--color-forest); font: 400 clamp(2.7rem, 5.7vw, 5.4rem)/1.02 var(--font-heading); letter-spacing: -.045em; text-wrap: balance; }
-  .statement-body > p { max-width: 600px; margin: 27px 0 0; color: var(--color-gray); font-size: 16px; line-height: 1.9; }
-  .statement-mark { position: absolute; right: 0; bottom: -150px; color: rgb(82 123 80 / 5%); font: 400 clamp(16rem, 28vw, 30rem)/.7 var(--font-heading); pointer-events: none; }
-  .home-story { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: clamp(42px, 8vw, 130px); padding: clamp(72px, 9vw, 130px) max(24px, calc((100vw - var(--container-wide)) / 2)); background: #eeede5; }
-  .story-image-wrap { position: relative; min-height: clamp(400px, 55vw, 710px); }
-  .story-image-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 54% center; }
-  .story-image-wrap::after { position: absolute; inset: 18px; border: 1px solid rgb(248 247 242 / 40%); content: ''; pointer-events: none; }
-  .image-note { position: absolute; right: 24px; bottom: 26px; color: white; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
-  .story-copy { max-width: 600px; padding-block: 35px; }
-  .story-copy .section-kicker, .focus-heading .section-kicker { color: var(--color-green); }
-  .story-copy h2 { margin: 28px 0 22px; color: var(--color-forest); font: 400 clamp(2.65rem, 5vw, 5.3rem)/1.02 var(--font-heading); letter-spacing: -.05em; }
-  .story-description { max-width: 510px; margin: 0; color: var(--color-gray); font-size: 16px; line-height: 1.9; }
-  .editorial-link { display: inline-flex; align-items: center; gap: 24px; margin-top: 34px; padding-bottom: 10px; border-bottom: 1px solid rgb(24 61 43 / 35%); color: var(--color-forest); font-size: 13px; font-weight: 700; }
-  .home-focus { background: #e6e4d8; padding-block: clamp(80px, 10vw, 140px); }
-  .focus-heading { display: grid; grid-template-columns: .65fr 1.35fr; gap: 7vw; align-items: start; margin-bottom: 55px; }
-  .focus-heading .section-kicker { padding-top: 13px; }
-  .focus-heading h2 { max-width: 800px; margin: 0; color: var(--color-forest); font: 400 clamp(2.8rem, 5.7vw, 5.5rem)/1 var(--font-heading); letter-spacing: -.045em; }
-  .focus-list { border-top: 1px solid rgb(24 61 43 / 26%); }
-  .focus-row { display: grid; grid-template-columns: .65fr 1.35fr 1.2fr 30px; align-items: start; gap: 28px; padding: 30px 0 34px; border-bottom: 1px solid rgb(24 61 43 / 26%); }
-  .focus-number { padding-top: 8px; color: var(--color-green); font: 16px var(--font-heading); }
-  .focus-row h3 { max-width: 410px; margin: 0; color: var(--color-forest); font: 400 clamp(1.7rem, 3vw, 2.8rem)/1.08 var(--font-heading); letter-spacing: -.025em; }
-  .focus-row p { max-width: 400px; margin: 3px 0 0; color: var(--color-gray); font-size: 14px; line-height: 1.8; }
-  .focus-arrow { padding-top: 6px; color: var(--color-green); font-size: 18px; }
-  .home-close { position: relative; isolation: isolate; display: flex; align-items: center; min-height: 590px; overflow: hidden; color: var(--color-cream); background: var(--color-forest); }
-  .home-close > img { object-position: center 64%; }
-  .close-overlay { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(12 29 20 / 84%), rgb(12 29 20 / 54%) 58%, rgb(12 29 20 / 22%)); }
-  .close-content { padding-block: 90px; }
-  .close-content .section-kicker { color: var(--color-sage); }
-  .close-content h2 { max-width: 800px; margin: 24px 0 18px; font: 400 clamp(3rem, 6.6vw, 6.8rem)/.98 var(--font-heading); letter-spacing: -.05em; }
-  .close-content > p:not(.section-kicker) { max-width: 500px; margin: 0; color: rgb(248 247 242 / 78%); line-height: 1.8; }
-  .close-content .btn { margin-top: 30px; }
-  @keyframes hero-arrive { from { transform: scale(1.04); opacity: .75; } to { transform: scale(1); opacity: 1; } }
-  @media (max-width: 850px) {
-    .home-hero { min-height: 820px; }
-    .hero-inner { display: block; padding-bottom: 70px; }
-    .hero-caption { margin-top: 54px; }
-    .statement-layout, .focus-heading { grid-template-columns: 1fr; gap: 24px; }
-    .home-story { grid-template-columns: 1fr; gap: 48px; }
-    .story-image-wrap { min-height: 540px; }
-    .story-copy { padding: 0 0 10px; }
-    .focus-row { grid-template-columns: 50px 1fr 1fr 20px; gap: 18px; }
-  }
-  @media (max-width: 600px) {
-    .home-hero { min-height: 760px; }
-    .hero-overlay { background: linear-gradient(90deg, rgb(12 29 20 / 79%), rgb(12 29 20 / 38%)), linear-gradient(0deg, rgb(9 26 18 / 50%), transparent 75%); }
-    .hero-inner { padding-top: 185px; padding-bottom: 42px; }
-    .home-hero h1 { margin-top: 24px; font-size: clamp(3.2rem, 15vw, 5rem); }
-    .hero-description { font-size: 15px; }
-    .hero-figure { right: 19px; top: 44%; font-size: 11px; }
-    .hero-caption { margin-top: 45px; font-size: 8px; }
-    .statement-layout, .focus-heading { gap: 18px; }
-    .statement-body h2 { font-size: clamp(2.65rem, 12vw, 4rem); }
-    .statement-body > p { font-size: 15px; }
-    .statement-mark { right: -25px; bottom: -70px; font-size: 15rem; }
-    .home-story { padding: 64px 20px; gap: 38px; }
-    .story-image-wrap { min-height: 410px; }
-    .story-copy h2 { font-size: clamp(2.7rem, 12vw, 4rem); }
-    .story-description { font-size: 15px; }
-    .focus-heading { margin-bottom: 34px; }
-    .focus-heading h2 { font-size: clamp(2.65rem, 12vw, 4rem); }
-    .focus-row { grid-template-columns: 34px 1fr 20px; gap: 12px; padding-block: 24px; }
-    .focus-row h3 { font-size: 1.8rem; }
-    .focus-row p { grid-column: 2 / 4; margin-top: -4px; font-size: 14px; }
-    .home-close { min-height: 570px; }
-    .close-content { padding-block: 75px; }
-    .close-content h2 { font-size: clamp(3rem, 14vw, 5rem); }
-  }
-  @media (prefers-reduced-motion: reduce) { .hero-photo { animation: none; } }
-</style>
-
