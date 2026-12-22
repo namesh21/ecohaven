@@ -1,0 +1,13 @@
+---
+import type { Card } from '../data/types';
+import PhotoSlot from './PhotoSlot.astro';
+interface Props { card: Card; tall?: boolean; pendingLabel: string; moreLabel: string }
+const { card, tall = false, pendingLabel, moreLabel } = Astro.props;
+---
+{card.photo && <PhotoSlot photo={card.photo} pendingLabel={pendingLabel} class={tall ? 'card__photo card__photo--tall' : 'card__photo'} />}
+<div class="card__body">
+  {card.meta && <span class="card__meta">{card.meta}</span>}
+  <h3>{card.title}</h3>
+  <p>{card.text}</p>
+  {card.to && <span class="card__more">{moreLabel} →</span>}
+</div>

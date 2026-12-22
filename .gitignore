@@ -5,3 +5,8 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+
+# Documentos internos da fundação (RUT, estatutos, cédulas, balanços): nunca versionar.
+WhatsApp*/
+WhatsApp*.zip
+*.pdf

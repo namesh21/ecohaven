@@ -1,0 +1,136 @@
+---
+import type { Block, Lang } from '../data/types';
+import { href } from '../data/routes';
+import { getContent, waLink } from '../data';
+import { org } from '../data/org';
+import PhotoSlot from './PhotoSlot.astro';
+import ActionLink from './ActionLink.astro';
+import ProjectCards from './ProjectCards.astro';
+import CardInner from './CardInner.astro';
+
+interface Props { blocks: Block[]; lang: Lang }
+const { blocks, lang } = Astro.props;
+const { ui } = getContent(lang);
+---
+{blocks.map((b) => (
+  <section class:list={['block', `block--${b.kind}`]} id={b.kind === 'manifesto' ? b.anchor : undefined}>
+    <div class="wrap">
+      {b.kind !== 'cta' && b.kind !== 'notice' && b.title && <h2 class="block__title">{b.title}</h2>}
+
+      {b.kind === 'prose' && (
+        <div class:list={['prose', { 'prose--photo': b.photo }]}>
+          <div>{b.paragraphs.map((t) => <p>{t}</p>)}</div>
+          {b.photo && <PhotoSlot photo={b.photo} pendingLabel={ui.photoPending} />}
+        </div>
+      )}
+
+      {b.kind === 'cards' && (
+        <>
+          {b.intro && <p class="block__intro">{b.intro}</p>}
+          <div class:list={['grid', b.items.length === 4 ? 'grid--4' : b.items.length === 2 ? 'grid--2' : 'grid--3']}>
+            {b.items.map((c) => c.to
+              ? <a class="card card--link" href={href(c.to, lang)}><CardInner card={c} tall={b.tall} pendingLabel={ui.photoPending} moreLabel={ui.readMore} /></a>
+              : <div class="card"><CardInner card={c} tall={b.tall} pendingLabel={ui.photoPending} moreLabel={ui.readMore} /></div>)}
+          </div>
+        </>
+      )}
+
+      {b.kind === 'steps' && (
+        <ol class="steps">
+          {b.items.map((s, i) => (
+            <li><span class="steps__n">{String(i + 1).padStart(2, '0')}</span><h3>{s.title}</h3><p>{s.text}</p></li>
+          ))}
+        </ol>
+      )}
+
+      {b.kind === 'facts' && (
+        <dl class="facts">
+          {b.items.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+        </dl>
+      )}
+
+      {b.kind === 'people' && (
+        <>
+          <div class="grid grid--3">
+            {b.items.map((person) => (
+              <article class:list={['person', { 'is-pending': person.pending }]}>
+                <PhotoSlot photo={person.photo} pendingLabel={ui.photoPending} class="person__photo" />
+                <h3>{person.name}</h3>
+                <p class="person__role">{person.role}</p>
+                {person.bio && <p>{person.bio}</p>}
+              </article>
+            ))}
+          </div>
+          {b.note && <p class="block__note">{b.note}</p>}
+        </>
+      )}
+
+      {b.kind === 'docs' && (
+        <ul class="docs">
+          {b.items.map((d) => (
+            <li><span>{d.label}</span>{d.href ? <a href={d.href} target="_blank" rel="noopener" data-track="document_download">{ui.download} ↓</a> : <em>{ui.docPending}</em>}</li>
+          ))}
+        </ul>
+      )}
+
+      {b.kind === 'faq' && (
+        <div class="faq">
+          {b.items.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        </div>
+      )}
+
+      {b.kind === 'ladder' && (
+        <ul class="ladder">
+          {b.items.map((l) => <li><strong>{l.amount}</strong><span>{l.text}</span></li>)}
+        </ul>
+      )}
+
+      {b.kind === 'checks' && (
+        <ul class="checks">{b.items.map((c) => <li>{c}</li>)}</ul>
+      )}
+
+      {b.kind === 'ways' && (
+        <div class="grid grid--2">
+          {b.items.map((w) => (
+            <article class="way">
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+              <ActionLink action={w.action} lang={lang} variant="ghost" track="support_ways" />
+            </article>
+          ))}
+        </div>
+      )}
+
+      {b.kind === 'projects' && <ProjectCards lang={lang} only={b.only} />}
+
+      {b.kind === 'contact' && (
+        <div class="grid grid--3 contact">
+          <a class="card card--link" href={waLink(lang)} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="contact"><div class="card__body"><span class="card__meta">{ui.whatsapp}</span><h3>{org.phone}</h3></div></a>
+          <a class="card card--link" href={`mailto:${org.email}`} data-track="email_click" data-track-location="contact"><div class="card__body"><span class="card__meta">{ui.email}</span><h3 class="contact__email">{org.email}</h3></div></a>
+          <div class="card"><div class="card__body"><span class="card__meta">{ui.address}</span><h3 class="contact__addr">{org.address}</h3></div></div>
+        </div>
+      )}
+
+      {b.kind === 'manifesto' && (
+        <div class="manifesto">
+          <p class="manifesto__headline">{b.headline}</p>
+          <div class="manifesto__intro">{b.paragraphs.map((t) => <p>{t}</p>)}</div>
+          <ol class="manifesto__list">
+            {b.principles.map((p) => <li><strong>{p.title}</strong> {p.text}</li>)}
+          </ol>
+          <p class="manifesto__closing">{b.closing}</p>
+          <p class="manifesto__signature">{b.signature}</p>
+        </div>
+      )}
+
+      {b.kind === 'notice' && <p class="notice">{b.text}</p>}
+
+      {b.kind === 'cta' && (
+        <div class="cta">
+          <div><h2>{b.title}</h2>{b.text && <p>{b.text}</p>}</div>
+          <ActionLink action={b.action} lang={lang} track="page_cta" />
+        </div>
+      )}
+    </div>
+  </section>
+))}

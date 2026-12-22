@@ -1,0 +1,16 @@
+---
+// Foto real cuando hay `src`; si no, un espacio marcado que dice qué foto falta.
+import type { Photo } from '../data/types';
+interface Props { photo: Photo; pendingLabel: string; creditPrefix?: string; tone?: 'dark' | 'light'; class?: string; eager?: boolean }
+const { photo, pendingLabel, creditPrefix = '©', tone = 'light', class: className = '', eager = false } = Astro.props;
+---
+{photo.src ? (
+  <figure class={`photo ${className}`}>
+    <img src={photo.src} alt={photo.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    {photo.credit && <figcaption class="photo__credit">© {photo.credit}</figcaption>}
+  </figure>
+) : (
+  <div class={`photo photo--pending photo--${tone} ${className}`} role="img" aria-label={photo.alt} data-credit-prefix={creditPrefix}>
+    <span class="photo__pending"><strong>{pendingLabel}:</strong> {photo.need}</span>
+  </div>
+)}

@@ -1,0 +1,90 @@
+---
+import type { Card, Lang, RouteKey } from '../data/types';
+import { href } from '../data/routes';
+import { getContent, getPage } from '../data';
+import PhotoSlot from './PhotoSlot.astro';
+import ActionLink from './ActionLink.astro';
+import ProjectCards from './ProjectCards.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { ui, home } = getContent(lang);
+// Las tarjetas de programas y territorios salen de sus páginas índice, para no repetir texto.
+const cardsOf = (key: RouteKey): Card[] => {
+  const block = getPage(lang, key)?.blocks.find((b) => b.kind === 'cards');
+  return block && block.kind === 'cards' ? block.items : [];
+};
+const programCards = cardsOf('programs');
+const regionCards = cardsOf('regions');
+---
+<section class="hero hero--home">
+  <PhotoSlot photo={home.hero.photo} pendingLabel={ui.photoPending} tone="dark" class="hero__photo" eager />
+  <div class="hero__shade"></div>
+  <div class="wrap hero__content">
+    <p class="eyebrow">{home.hero.eyebrow}</p>
+    <h1>{home.hero.h1}</h1>
+    <p class="hero__lead">{home.hero.lead}</p>
+    <ActionLink action={home.hero.action} lang={lang} track="home_hero" />
+  </div>
+</section>
+
+<section class="motto">
+  <div class="wrap motto__inner">
+    <p class="motto__line">{home.manifesto.line}</p>
+    <a class="link" href={`${href('about', lang)}#${home.manifesto.anchor}`}>{home.manifesto.linkLabel} →</a>
+  </div>
+</section>
+
+<section class="metrics">
+  <div class="wrap metrics__grid">
+    {home.metrics.map((m) => (
+      <div class="metric"><span class="metric__value">{m.value}</span><span class="metric__label">{m.label}</span><span class="metric__source">{m.source}</span></div>
+    ))}
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block__head"><h2 class="block__title">{home.programs.title}</h2><p>{home.programs.intro}</p><a class="link" href={href('programs', lang)}>{getPage(lang, 'programs')?.navLabel} →</a></div>
+    <div class="grid grid--3">
+      {programCards.map((c) => c.to && (
+        <a class="tile" href={href(c.to, lang)}>
+          {c.photo && <PhotoSlot photo={c.photo} pendingLabel={ui.photoPending} tone="dark" class="tile__photo" />}
+          <div class="tile__text"><h3>{c.title}</h3><p>{c.text}</p></div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="block block--sand">
+  <div class="wrap">
+    <div class="block__head"><h2 class="block__title">{home.regions.title}</h2><p>{home.regions.intro}</p><a class="link" href={href('regions', lang)}>{getPage(lang, 'regions')?.navLabel} →</a></div>
+    <div class="grid grid--3">
+      {regionCards.map((c) => c.to && (
+        <a class="card card--link" href={href(c.to, lang)}>
+          {c.photo && <PhotoSlot photo={c.photo} pendingLabel={ui.photoPending} class="card__photo" />}
+          <div class="card__body"><h3>{c.title}</h3><p>{c.text}</p><span class="card__more">{ui.readMore} →</span></div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block__head"><h2 class="block__title">{home.field.title}</h2><p>{home.field.intro}</p></div>
+    <ProjectCards lang={lang} />
+    <p class="block__more"><ActionLink action={home.field.all} lang={lang} variant="ghost" track="home_field" /></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap band__inner">
+    <div><h2>{home.support.title}</h2><p>{home.support.text}</p></div>
+    <div class="band__actions">
+      <ActionLink action={home.support.action} lang={lang} track="home_band" />
+      <ActionLink action={home.support.second} lang={lang} variant="light" track="home_band" />
+    </div>
+  </div>
+</section>

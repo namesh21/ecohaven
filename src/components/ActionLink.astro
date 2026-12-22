@@ -1,0 +1,12 @@
+---
+import type { Action, Lang } from '../data/types';
+import { href } from '../data/routes';
+import { waLink, mailLink } from '../data';
+
+interface Props { action: Action; lang: Lang; variant?: 'primary' | 'ghost' | 'light'; track?: string }
+const { action, lang, variant = 'primary', track = 'cta' } = Astro.props;
+const external = 'channel' in action;
+const url = 'channel' in action ? (action.channel === 'whatsapp' ? waLink(lang) : mailLink(lang)) : href(action.to, lang);
+const event = 'channel' in action ? `${action.channel}_click` : action.to === 'support' || action.to === 'sponsor' ? 'support_click' : 'nav_click';
+---
+<a class={`btn btn--${variant}`} href={url} {...(external ? { target: '_blank', rel: 'noopener' } : {})} data-track={event} data-track-location={track}>{action.label}</a>
