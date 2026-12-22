@@ -1,6 +1,7 @@
 ---
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
+import PhotoSlot from './PhotoSlot.astro';
 import { getDict, waLink, type Lang } from '../i18n';
 
 interface Props {
@@ -13,8 +14,8 @@ const t = getDict(lang);
 <SiteHeader lang={lang} alternateHref={lang === 'en' ? '/' : '/en/'} />
 <main>
 
-<section class="home-hero">
-  <div class="container">
+<section class="home-hero home-hero--split">
+  <div class="container home-hero__grid">
     <div class="home-hero__content">
       <span class="eyebrow eyebrow--light">{t.hero.eyebrow}</span>
       <h1>{t.hero.title}</h1>
@@ -24,6 +25,10 @@ const t = getDict(lang);
         <a href="#proyectos" class="btn btn--outline-light">{t.hero.secondaryCta} ↓</a>
       </div>
     </div>
+
+    <figure class="home-hero__photo">
+      <PhotoSlot {...t.hero.photo} pendingLabel={t.ui.photoPending} eager />
+    </figure>
 
     <div class="home-hero__meta">
       <span>{t.hero.metaLeft}</span>
@@ -56,10 +61,9 @@ const t = getDict(lang);
     <div class="projects-grid">
       {t.projectsSection.items.map((project) => (
         <article class="project-card">
-          <div class="project-card__media project-card__media--graphic" role="img" aria-label={t.projectsSection.photoNote}>
-            <span class="project-card__figure">{project.visual}</span>
+          <div class="project-card__media">
+            <PhotoSlot {...project.photo} pendingLabel={t.ui.photoPending} />
             <span class="project-card__tag">{project.tag}</span>
-            <span class="project-card__note">{t.projectsSection.photoNote}</span>
           </div>
           <div class="project-card__body">
             <span class="project-card__loc">{project.location}</span>
@@ -84,7 +88,7 @@ const t = getDict(lang);
     </div>
 
     <h3 class="subhead">{t.program.modelTitle}</h3>
-    <div class="pillars-list">
+    <div class="pillars-list pillars-list--steps">
       {t.program.model.map((step) => (
         <div class="pillar-row">
           <span class="pillar-row__num">{step.num}</span>
@@ -116,6 +120,29 @@ const t = getDict(lang);
   </div>
 </section>
 
+<section id="equipo" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">{t.team.eyebrow}</span>
+        <h2>{t.team.title}</h2>
+      </div>
+      <p>{t.team.intro}</p>
+    </div>
+    <div class="team-grid">
+      {t.team.people.map((person) => (
+        <article class:list={['person-card', { 'is-pending': person.pending }]}>
+          <PhotoSlot {...person.photo} pendingLabel={t.ui.photoPending} class="person-card__photo" />
+          <h3>{person.name}</h3>
+          <span class="person-card__role">{person.role}</span>
+          {person.bio && <p>{person.bio}</p>}
+        </article>
+      ))}
+    </div>
+    <p class="team-note">{t.team.boardNote}</p>
+  </div>
+</section>
+
 <section id="transparencia" class="section section--forest">
   <div class="container governance-grid">
     <div>
@@ -130,6 +157,17 @@ const t = getDict(lang);
           <li>
             <span>{rec.label}</span>
             <strong>{rec.value}</strong>
+          </li>
+        ))}
+      </ul>
+      <h3 class="docs-title">{t.governance.docsTitle}</h3>
+      <ul class="docs-list">
+        {t.governance.docs.map((doc) => (
+          <li>
+            <span>{doc.label}</span>
+            {doc.href
+              ? <a href={doc.href} target="_blank" rel="noopener" data-track="document_download">{t.ui.download} ↓</a>
+              : <em>{t.ui.docPending}</em>}
           </li>
         ))}
       </ul>

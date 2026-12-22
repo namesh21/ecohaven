@@ -24,6 +24,7 @@ export const es = {
     projects: 'Proyectos',
     program: 'Programa Raíces',
     transparency: 'Transparencia',
+    team: 'Equipo',
     contact: 'Contacto',
     cta: 'Apoyar',
     switchLabel: 'EN',
@@ -31,15 +32,22 @@ export const es = {
     support: '/es/donaciones/',
     switchHref: '/en/',
   },
+  ui: {
+    photoPending: 'Foto pendiente',
+    docPending: 'Disponible pronto',
+    download: 'Descargar PDF',
+  },
   hero: {
-    eyebrow: 'COLOMBIA · ENTIDAD SIN ÁNIMO DE LUCRO · NIT 901.856.014-5',
+    // TODO: poner la foto en /public/fotos/ y escribir aquí su ruta, p. ej. '/fotos/hero.jpg'
+    photo: { src: '', alt: 'Familia campesina en una finca del Programa Raíces en Santander', need: 'Fundador o una familia trabajando en una finca de Santander. Horizontal, luz natural, personas reales.' },
+    eyebrow: 'Colombia · Entidad sin ánimo de lucro · NIT 901.856.014-5',
     title: 'Restauramos ecosistemas y sembramos medios de vida junto a las comunidades rurales.',
     subtitle:
       'EcoHaven International une reforestación con especies nativas, educación ambiental y producción agroecológica para que la conservación también genere ingresos a las familias del campo.',
     primaryCta: 'Conocer el Programa Raíces',
     secondaryCta: 'Ver acciones en territorio',
-    metaLeft: 'ESAL CONSTITUIDA EN 2024',
-    metaRight: 'SANTANDER · PUTUMAYO · HUILA',
+    metaLeft: 'ESAL constituida en 2024',
+    metaRight: 'Santander · Putumayo · Huila',
   },
   metrics: [
     { value: '1.700+', label: 'Árboles nativos sembrados en Vereda Tesalia, Orito (Putumayo)' },
@@ -48,7 +56,7 @@ export const es = {
     { value: '2024', label: 'Año de constitución como entidad sin ánimo de lucro en Santander' },
   ],
   projectsSection: {
-    eyebrow: 'EVIDENCIA EN TERRITORIO',
+    eyebrow: 'Evidencia en territorio',
     title: 'Acciones documentadas y respaldadas por aliados institucionales.',
     subtitle:
       'Cada intervención combina selección técnica de especies nativas, manejo de suelos y trabajo con comunidades locales e instituciones públicas.',
@@ -62,6 +70,7 @@ export const es = {
           'Acompañamiento técnico en selección de especies (abarco, guácimo, chaparro, mango y papaya), manejo de suelos y capacitación comunitaria, en articulación con el Batallón de Desminado Humanitario N.º 5.',
         proof: 'Oficio BIDEH5 · Rad. 2025870033468773',
         visual: '1.700',
+        photo: { src: '', alt: 'Jornada de siembra de árboles nativos en Vereda Tesalia, Orito', need: 'Jornada de siembra en Orito (21–22 oct 2025): personas sembrando, plántulas, terreno.' },
       },
       {
         tag: 'Viveros · Huila',
@@ -71,6 +80,7 @@ export const es = {
           'Entrega de material vegetal nativo para fortalecer viveros ambientales destinados a recuperar zonas intervenidas por el desminado humanitario.',
         proof: 'Oficio BIDEH5 · Rad. 2025870033153043',
         visual: '1.000',
+        photo: { src: '', alt: 'Entrega de semillas nativas de roble en Neiva', need: 'Entrega de semillas en Neiva (10 oct 2025): las semillas, el vivero o la entrega.' },
       },
       {
         tag: 'Educación · Santander',
@@ -80,11 +90,12 @@ export const es = {
           'Formación en conservación de fuentes hídricas, manejo de residuos y prácticas productivas compatibles con la biodiversidad local.',
         proof: 'Objeto social · Cámara de Comercio de Bucaramanga',
         visual: 'EDU',
+        photo: { src: '', alt: 'Capacitación ambiental con la comunidad en Santander', need: 'Una capacitación real con fecha y lugar. Sin registro, conviene quitar esta tarjeta.' },
       },
     ],
   },
   program: {
-    eyebrow: 'PROGRAMA RAÍCES · PILOTO EN PREPARACIÓN',
+    eyebrow: 'Programa Raíces · piloto en preparación',
     title: 'Tierra hay. Lo que falta es con qué sembrar.',
     intro:
       'En zonas rurales de Santander hay familias con tierra y ganas de producir, pero sin dinero para semillas, herramientas ni el tiempo que tarda una primera cosecha. El Programa Raíces es nuestro piloto agroecológico para cambiar eso.',
@@ -117,8 +128,20 @@ export const es = {
     ],
     cta: 'Quiero apoyar el piloto',
   },
+  team: {
+    eyebrow: 'Quiénes hacen EcoHaven',
+    title: 'Personas con nombre y rostro detrás de cada siembra.',
+    intro: 'La fundación es responsabilidad de personas concretas. Aquí presentamos a quienes la dirigen y responden por ella.',
+    // TODO: completar nombre, cargo, foto y biografía del fundador o fundadora y de la junta directiva
+    people: [
+      { name: 'Nombre del fundador o fundadora', role: 'Fundador/a', bio: 'Pendiente: 3 o 4 frases en primera persona sobre por qué creó la fundación.', pending: true, photo: { src: '', alt: 'Retrato del fundador o fundadora', need: 'Retrato con luz natural, de preferencia en campo.' } },
+      { name: 'Jhon David Caballero Torres', role: 'Representante legal', bio: '', pending: false, photo: { src: '', alt: 'Retrato de Jhon David Caballero Torres', need: 'Retrato con luz natural.' } },
+      { name: 'María Marleny Torres Barrero', role: 'Representante legal suplente', bio: '', pending: false, photo: { src: '', alt: 'Retrato de María Marleny Torres Barrero', need: 'Retrato con luz natural.' } },
+    ],
+    boardNote: 'Junta directiva: pendiente de nombres y cargos.',
+  },
   governance: {
-    eyebrow: 'GOBERNANZA Y TRANSPARENCIA',
+    eyebrow: 'Gobernanza y transparencia',
     title: 'Respaldo jurídico y trazabilidad institucional verificable.',
     subtitle:
       'Operamos como Entidad Sin Ánimo de Lucro (ESAL) en Colombia, con registro mercantil, RUT y registro de beneficiarios finales vigentes. Los estados financieros 2024–2025 están disponibles a solicitud.',
@@ -130,9 +153,19 @@ export const es = {
       { label: 'Representación legal', value: 'Jhon David Caballero Torres (supl. María Marleny Torres Barrero)' },
       { label: 'Estados financieros', value: '2024 y 2025 · disponibles a solicitud' },
     ],
+    docsTitle: 'Documentos públicos',
+    // TODO: subir los PDF a /public/documentos/ y escribir aquí su ruta
+    docs: [
+      { label: 'Certificado de existencia y representación legal', href: '' },
+      { label: 'RUT', href: '' },
+      { label: 'Estados financieros 2024', href: '' },
+      { label: 'Estados financieros 2025', href: '' },
+      { label: 'Informe de gestión 2025', href: '' },
+      { label: 'Política de tratamiento de datos personales', href: '' },
+    ],
   },
   cta: {
-    eyebrow: 'SÚMATE',
+    eyebrow: 'Súmate',
     title: 'Dona, compra la cosecha por adelantado o trae a tu empresa como aliada.',
     primary: 'Ver formas de apoyar',
     whatsapp: 'Escribir por WhatsApp',
@@ -141,7 +174,7 @@ export const es = {
     metaTitle: 'Apoyar',
     metaDescription:
       'Formas de apoyar a la Fundación EcoHaven International: donaciones, preventa de cosecha, alianzas con empresas y voluntariado.',
-    eyebrow: 'APOYAR LA MISIÓN',
+    eyebrow: 'Apoyar la misión',
     title: 'Cada aporte se convierte en árboles sembrados y familias produciendo.',
     intro:
       'Elige cómo quieres participar. Respondemos personalmente por WhatsApp o correo y te enviamos una constancia de cada donación.',

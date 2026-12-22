@@ -1,0 +1,21 @@
+---
+// Muestra la foto real cuando existe `src`. Sin foto, deja un espacio marcado
+// con lo que hace falta, para no volver a usar fotos de banco.
+interface Props {
+  src?: string;
+  alt: string;
+  need: string;
+  pendingLabel: string;
+  class?: string;
+  eager?: boolean;
+}
+const { src, alt, need, pendingLabel, class: className = '', eager = false } = Astro.props;
+---
+{src ? (
+  <img class={`photo ${className}`} src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+) : (
+  <div class={`photo-slot ${className}`} role="img" aria-label={alt}>
+    <span class="photo-slot__label">{pendingLabel}</span>
+    <span class="photo-slot__need">{need}</span>
+  </div>
+)}

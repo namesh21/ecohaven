@@ -15,7 +15,7 @@ const anchor = (id: string) => `${home}#${id}`;
 <header class="site-header">
   <div class="container site-header__inner">
     <a href={home} class="brand">
-      <span class="brand__mark" aria-hidden="true">E</span>
+      <img class="brand__mark" src="/favicon.svg" alt="" width="38" height="38" />
       <span class="brand__text">
         <span class="brand__name">{t.org.shortName}</span>
         <span class="brand__sub">International · {t.org.acronym}</span>
@@ -27,6 +27,7 @@ const anchor = (id: string) => `${home}#${id}`;
       <a href={anchor('proyectos')}>{t.nav.projects}</a>
       <a href={anchor('raices')}>{t.nav.program}</a>
       <a href={anchor('transparencia')}>{t.nav.transparency}</a>
+      <a href={anchor('equipo')}>{t.nav.team}</a>
       <a href={t.nav.contactHref}>{t.nav.contact}</a>
     </nav>
 

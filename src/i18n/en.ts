@@ -26,6 +26,7 @@ export const en: Dict = {
     projects: 'Projects',
     program: 'Raíces Program',
     transparency: 'Transparency',
+    team: 'Team',
     contact: 'Contact',
     cta: 'Support',
     switchLabel: 'ES',
@@ -33,15 +34,21 @@ export const en: Dict = {
     support: '/en/donate/',
     switchHref: '/',
   },
+  ui: {
+    photoPending: 'Photo needed',
+    docPending: 'Coming soon',
+    download: 'Download PDF',
+  },
   hero: {
-    eyebrow: 'COLOMBIA · REGISTERED NONPROFIT · NIT 901.856.014-5',
+    photo: { src: '', alt: 'Farming family on a Raíces Program farm in Santander', need: 'Founder or a family working on a farm in Santander. Landscape, natural light, real people.' },
+    eyebrow: 'Colombia · Registered nonprofit · NIT 901.856.014-5',
     title: 'We restore ecosystems and grow livelihoods alongside rural communities.',
     subtitle:
       'EcoHaven International combines native-species reforestation, environmental education and agroecological farming, so that conservation also brings income to rural families.',
     primaryCta: 'Explore the Raíces Program',
     secondaryCta: 'See our field work',
-    metaLeft: 'NONPROFIT ESTABLISHED IN 2024',
-    metaRight: 'SANTANDER · PUTUMAYO · HUILA',
+    metaLeft: 'Nonprofit established in 2024',
+    metaRight: 'Santander · Putumayo · Huila',
   },
   metrics: [
     { value: '1,700+', label: 'Native trees planted in Vereda Tesalia, Orito (Putumayo)' },
@@ -50,7 +57,7 @@ export const en: Dict = {
     { value: '2024', label: 'Year registered as a nonprofit in Santander' },
   ],
   projectsSection: {
-    eyebrow: 'FIELD EVIDENCE',
+    eyebrow: 'Field evidence',
     title: 'Documented actions, backed by institutional partners.',
     subtitle:
       'Every intervention combines careful native-species selection, soil management and work with local communities and public institutions.',
@@ -64,6 +71,7 @@ export const en: Dict = {
           'Technical support on species selection (abarco, guácimo, chaparro, mango and papaya), soil management and community training, together with Humanitarian Demining Battalion No. 5.',
         proof: 'BIDEH5 official letter · Ref. 2025870033468773',
         visual: '1,700',
+        photo: { src: '', alt: 'Native tree planting day in Vereda Tesalia, Orito', need: 'Planting day in Orito (21–22 Oct 2025): people planting, seedlings, the land.' },
       },
       {
         tag: 'Nurseries · Huila',
@@ -73,6 +81,7 @@ export const en: Dict = {
           'Native plant material delivered to environmental nurseries that restore land cleared through humanitarian demining.',
         proof: 'BIDEH5 official letter · Ref. 2025870033153043',
         visual: '1,000',
+        photo: { src: '', alt: 'Native oak seeds delivered in Neiva', need: 'Seed delivery in Neiva (10 Oct 2025): the seeds, the nursery or the hand-over.' },
       },
       {
         tag: 'Education · Santander',
@@ -82,11 +91,12 @@ export const en: Dict = {
           'Training on protecting water sources, waste management and farming practices that work with local biodiversity.',
         proof: 'Corporate purpose · Bucaramanga Chamber of Commerce',
         visual: 'EDU',
+        photo: { src: '', alt: 'Environmental training with the community in Santander', need: 'A real training session with date and place. Without a record, remove this card.' },
       },
     ],
   },
   program: {
-    eyebrow: 'RAÍCES PROGRAM · PILOT IN PREPARATION',
+    eyebrow: 'Raíces Program · pilot in preparation',
     title: 'The land is there. What is missing is the means to plant it.',
     intro:
       'In rural Santander, many families have land and the will to farm it, but no money for seeds, tools or the months it takes to bring in a first harvest. The Raíces Program is our agroecological pilot to change that.',
@@ -119,8 +129,19 @@ export const en: Dict = {
     ],
     cta: 'Support the pilot',
   },
+  team: {
+    eyebrow: 'The people behind EcoHaven',
+    title: 'Real names and faces behind every planting.',
+    intro: 'The foundation is the responsibility of specific people. These are the people who lead it and answer for it.',
+    people: [
+      { name: 'Founder name', role: 'Founder', bio: 'Pending: 3 or 4 first-person sentences on why they started the foundation.', pending: true, photo: { src: '', alt: 'Portrait of the founder', need: 'Portrait in natural light, ideally in the field.' } },
+      { name: 'Jhon David Caballero Torres', role: 'Legal representative', bio: '', pending: false, photo: { src: '', alt: 'Portrait of Jhon David Caballero Torres', need: 'Portrait in natural light.' } },
+      { name: 'María Marleny Torres Barrero', role: 'Deputy legal representative', bio: '', pending: false, photo: { src: '', alt: 'Portrait of María Marleny Torres Barrero', need: 'Portrait in natural light.' } },
+    ],
+    boardNote: 'Board of directors: names and roles pending.',
+  },
   governance: {
-    eyebrow: 'GOVERNANCE & TRANSPARENCY',
+    eyebrow: 'Governance & transparency',
     title: 'Legal standing you can verify.',
     subtitle:
       'We operate as a registered Colombian nonprofit (ESAL), with up-to-date commercial registration, tax ID (RUT) and beneficial ownership filings. Financial statements for 2024–2025 are available on request.',
@@ -132,9 +153,18 @@ export const en: Dict = {
       { label: 'Legal representative', value: 'Jhon David Caballero Torres (deputy: María Marleny Torres Barrero)' },
       { label: 'Financial statements', value: '2024 and 2025 · available on request' },
     ],
+    docsTitle: 'Public documents',
+    docs: [
+      { label: 'Certificate of existence and legal representation', href: '' },
+      { label: 'Tax registration (RUT)', href: '' },
+      { label: 'Financial statements 2024', href: '' },
+      { label: 'Financial statements 2025', href: '' },
+      { label: 'Annual report 2025', href: '' },
+      { label: 'Personal data policy', href: '' },
+    ],
   },
   cta: {
-    eyebrow: 'GET INVOLVED',
+    eyebrow: 'Get involved',
     title: 'Donate, pre-order a harvest, or bring your company on board as a partner.',
     primary: 'Ways to support',
     whatsapp: 'Message us on WhatsApp',
@@ -143,7 +173,7 @@ export const en: Dict = {
     metaTitle: 'Support',
     metaDescription:
       'Ways to support the EcoHaven International Foundation: donations, harvest pre-sales, corporate partnerships and volunteering.',
-    eyebrow: 'SUPPORT THE MISSION',
+    eyebrow: 'Support the mission',
     title: 'Every gift becomes trees in the ground and families farming.',
     intro:
       'Choose how you want to take part. We reply personally by WhatsApp or email, and every donation comes with a written receipt.',
