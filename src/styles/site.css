@@ -1,8 +1,8 @@
 /* EcoHaven International: linguagem visual inspirada no WWF e no Greenpeace.
    Foto grande com crédito, títulos condensados fortes, um único botão de ação por bloco. */
 :root {
-  --forest: #1e4a2c;
-  --forest-dark: #143520;
+  --forest: #173a24;
+  --forest-dark: #0f2818;
   --corn: #f2b705;
   --corn-dark: #d9a300;
   --paper: #faf8f2;
@@ -45,8 +45,8 @@ p { margin: 0; }
 .header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
 .header__inner { display: flex; align-items: center; gap: 1.5rem; min-height: 72px; }
 .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; margin-right: auto; }
-.brand__name { font: 700 1.6rem/0.9 var(--display); color: var(--forest); text-transform: uppercase; }
-.brand__name small { display: block; font-size: .72rem; letter-spacing: .14em; color: var(--muted); }
+.brand__logo { display: block; height: 52px; width: auto; }
+@media (max-width: 560px) { .brand__logo { height: 42px; } }
 .nav-toggle > summary { display: none; }
 .nav__list { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; }
 .nav__item { position: relative; }
@@ -186,7 +186,7 @@ p { margin: 0; }
 /* Rodapé institucional */
 .footer { background: var(--forest-dark); color: rgba(255,255,255,.85); padding: 4rem 0 0; font-size: .97rem; }
 .footer__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 2.5rem; }
-.footer__brand { font: 700 1.6rem/1 var(--display); text-transform: uppercase; color: #fff; }
+.footer__logo { display: block; height: 64px; width: auto; }
 .footer__about { margin: .8rem 0 1.2rem; }
 .footer__legal { margin: 0; display: grid; gap: .3rem; }
 .footer__legal div { display: flex; gap: .5rem; }

@@ -26,7 +26,7 @@ const ngo = {
   name: org.name,
   alternateName: `EcoHaven International (${org.acronym})`,
   url: site?.href,
-  logo: abs('/favicon.svg'),
+  logo: abs('/icon-512.png'),
   email: org.email,
   telephone: org.phone,
   foundingDate: org.founded,
@@ -55,11 +55,16 @@ const graph = current === 'home' ? [ngo, ...schema] : schema;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={abs(path)} />
-    <!-- TODO: trocar por uma foto real em JPG 1200x630 (SVG não aparece no WhatsApp/Facebook) -->
-    <meta property="og:image" content={abs('/social-card.svg')} />
+    <meta property="og:image" content={abs('/social-card.png')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={org.name} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#1e4a2c" />
+    <meta name="theme-color" content="#173a24" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
