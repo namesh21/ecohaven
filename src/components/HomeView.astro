@@ -28,6 +28,13 @@ const regionCards = cardsOf('regions');
   </div>
 </section>
 
+<section class="motto">
+  <div class="wrap motto__inner">
+    <p class="motto__line">{home.manifesto.line}</p>
+    <a class="link" href={`${href('about', lang)}#${home.manifesto.anchor}`}>{home.manifesto.linkLabel} →</a>
+  </div>
+</section>
+
 <section class="metrics">
   <div class="wrap metrics__grid">
     {home.metrics.map((m) => (

@@ -13,7 +13,7 @@ const { blocks, lang } = Astro.props;
 const { ui } = getContent(lang);
 ---
 {blocks.map((b) => (
-  <section class:list={['block', `block--${b.kind}`]}>
+  <section class:list={['block', `block--${b.kind}`]} id={b.kind === 'manifesto' ? b.anchor : undefined}>
     <div class="wrap">
       {b.kind !== 'cta' && b.kind !== 'notice' && b.title && <h2 class="block__title">{b.title}</h2>}
 
@@ -108,6 +108,18 @@ const { ui } = getContent(lang);
           <a class="card card--link" href={waLink(lang)} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="contact"><div class="card__body"><span class="card__meta">{ui.whatsapp}</span><h3>{org.phone}</h3></div></a>
           <a class="card card--link" href={`mailto:${org.email}`} data-track="email_click" data-track-location="contact"><div class="card__body"><span class="card__meta">{ui.email}</span><h3 class="contact__email">{org.email}</h3></div></a>
           <div class="card"><div class="card__body"><span class="card__meta">{ui.address}</span><h3 class="contact__addr">{org.address}</h3></div></div>
+        </div>
+      )}
+
+      {b.kind === 'manifesto' && (
+        <div class="manifesto">
+          <p class="manifesto__headline">{b.headline}</p>
+          <div class="manifesto__intro">{b.paragraphs.map((t) => <p>{t}</p>)}</div>
+          <ol class="manifesto__list">
+            {b.principles.map((p) => <li><strong>{p.title}</strong> {p.text}</li>)}
+          </ol>
+          <p class="manifesto__closing">{b.closing}</p>
+          <p class="manifesto__signature">{b.signature}</p>
         </div>
       )}
 

@@ -16,6 +16,7 @@ export const ui: UiStrings = {
   switchLabel: 'ES',
   switchName: 'Español',
   footerAbout: 'Registered Colombian nonprofit founded on 22 July 2024. Native-species reforestation, environmental education and agroecological farming with rural communities.',
+  footerMotto: 'Protect without pushing people out. Produce without tearing down.',
   footerNav: 'Explore',
   footerContact: 'Office & contact',
   footerLegal: 'Legal information',
@@ -51,6 +52,7 @@ export const home: HomeContent = {
     action: { label: 'Support', to: 'support' },
     second: { label: 'See transparency', to: 'transparency' },
   },
+  manifesto: { line: 'Colombia is a country of forests. We want it to stay that way.', linkLabel: 'Read the manifesto', anchor: 'manifesto' },
 };
 
 export const pages: Page[] = [
@@ -63,10 +65,23 @@ export const pages: Page[] = [
     lead: 'EcoHaven International was founded in 2024 in Floridablanca to bring together two things that usually stay apart: caring for the land and making sure the land feeds the people who work it.',
     hero: photo('Rural landscape in Santander', 'Landscape of the pilot farms in Santander, with people working.'),
     blocks: [
-      { kind: 'prose', title: 'Why we exist', paragraphs: [
-        'In rural Colombia, many families have land and want to farm it, but have no money for seeds, tools or the months a first harvest takes. At the same time, degraded soils need native species to recover.',
-        'The foundation works on both fronts: native-species reforestation and agroecological farming that brings income to families.',
-      ] },
+      { kind: 'manifesto', anchor: 'manifesto', title: 'Manifesto',
+      headline: 'Colombia is a country of forests. We want it to stay that way.',
+      paragraphs: [
+        'We don\'t believe in conservation that leaves people out. For years, forests have been protected by shutting the door on the people who live beside them. And people who live beside a forest with nothing to eat end up cutting it down. Not out of malice: out of need.',
+        'We start from a different place. The species we protect and the family that lives next to it belong to the same land. Neither one is saved by sacrificing the other.',
+        'Coexistence doesn\'t mean the bear and the farmer never cross paths. It means that when they do, neither has to lose.',
+      ],
+      principles: [
+        { title: 'Conservation starts on the farm.', text: 'A family that makes a good living from its own land has no reason to clear the forest for pasture.' },
+        { title: 'The people who live on the land are the ones who look after it.', text: 'That\'s why we plant with communities, not for them.' },
+        { title: 'Native first.', text: 'Abarco, guácimo, Andean oak: we plant what the soil recognizes.' },
+        { title: 'Support goes back into the land.', text: 'That\'s how Programa Raíces is designed: each family pays back what it received after the harvest, and that money reaches the next family.' },
+        { title: 'We also plant where the conflict left its mark.', text: 'In 2025 we did it in Orito and Neiva, alongside Humanitarian Demining Battalion No. 5.' },
+        { title: 'What we do can be checked.', text: 'Every action has a date, a place and the document that backs it.' },
+      ],
+      closing: 'The Andean bear is the gardener of the forest: it walks the mountain and plants as it goes. We want a countryside full of gardeners, on four legs and on two.',
+      signature: 'Protect without pushing people out. Produce without tearing down.' },
       { kind: 'facts', title: 'The foundation at a glance', items: [
         { label: 'Founded', value: '22 July 2024' },
         { label: 'Office', value: 'Floridablanca, Santander' },

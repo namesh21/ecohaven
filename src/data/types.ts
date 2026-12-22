@@ -43,7 +43,8 @@ export type Block =
   | { kind: 'projects'; title?: string; only?: RouteKey[] }
   | { kind: 'contact'; title?: string }
   | { kind: 'notice'; text: string }
-  | { kind: 'cta'; title: string; text?: string; action: Action };
+  | { kind: 'cta'; title: string; text?: string; action: Action }
+  | { kind: 'manifesto'; anchor: string; title?: string; headline: string; paragraphs: string[]; principles: { title: string; text: string }[]; closing: string; signature: string };
 
 export interface Page {
   key: RouteKey;
@@ -76,6 +77,8 @@ export interface HomeContent {
   regions: { title: string; intro: string; items: RouteKey[] };
   field: { title: string; intro: string; all: Action };
   support: { title: string; text: string; action: Action; second: Action };
+  /** Frase del manifiesto bajo la portada, con enlace al texto completo en Quiénes somos */
+  manifesto: { line: string; linkLabel: string; anchor: string };
 }
 
 export interface UiStrings {
@@ -90,6 +93,8 @@ export interface UiStrings {
   switchLabel: string;
   switchName: string;
   footerAbout: string;
+  /** Cierre del manifiesto, en el pie de todas las páginas */
+  footerMotto: string;
   footerNav: string;
   footerContact: string;
   footerLegal: string;

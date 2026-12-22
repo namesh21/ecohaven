@@ -218,3 +218,20 @@ p { margin: 0; }
   .hero__content { padding-top: 6rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Manifiesto */
+.motto { background: var(--paper); border-bottom: 1px solid rgba(0,0,0,.08); }
+.motto__inner { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding: 2.2rem 0; }
+.motto__line { margin: 0; max-width: 30ch; font: 700 clamp(1.6rem, 3vw, 2.4rem)/1.05 var(--display); text-transform: uppercase; color: var(--forest); }
+.motto .link { white-space: nowrap; }
+.manifesto { max-width: 68ch; }
+.manifesto__headline { margin: 0 0 1.4rem; font: 700 clamp(2rem, 4vw, 3.2rem)/1.02 var(--display); text-transform: uppercase; color: var(--forest); }
+.manifesto__intro p { margin: 0 0 1rem; }
+.manifesto__intro p:last-child { font-weight: 700; }
+.manifesto__list { margin: 1.8rem 0; padding: 0; list-style: none; counter-reset: m; display: grid; gap: 1rem; }
+.manifesto__list li { counter-increment: m; position: relative; padding-left: 3rem; }
+.manifesto__list li::before { content: counter(m); position: absolute; left: 0; top: -.1rem; font: 700 2rem/1 var(--display); color: var(--earth); }
+.manifesto__closing { margin: 0 0 1.4rem; font-style: italic; }
+.manifesto__signature { margin: 0; font: 700 clamp(1.5rem, 2.6vw, 2rem)/1.1 var(--display); text-transform: uppercase; color: var(--earth); }
+.footer__motto { margin: 0 auto 2.5rem; font: 700 clamp(1.4rem, 2.4vw, 1.9rem)/1.1 var(--display); text-transform: uppercase; color: var(--corn); }
+@media (max-width: 760px) { .motto__inner { flex-direction: column; align-items: flex-start; } }

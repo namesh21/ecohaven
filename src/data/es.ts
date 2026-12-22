@@ -17,6 +17,7 @@ export const ui: UiStrings = {
   switchLabel: 'EN',
   switchName: 'English',
   footerAbout: 'Entidad sin ánimo de lucro constituida el 22 de julio de 2024 en Colombia. Reforestación con especies nativas, educación ambiental y producción agroecológica con comunidades rurales.',
+  footerMotto: 'Proteger sin expulsar. Producir sin arrasar.',
   footerNav: 'Explora',
   footerContact: 'Sede y contacto',
   footerLegal: 'Información legal',
@@ -52,6 +53,7 @@ export const home: HomeContent = {
     action: { label: 'Apoya', to: 'support' },
     second: { label: 'Ver transparencia', to: 'transparency' },
   },
+  manifesto: { line: 'Colombia es un país de bosques. Queremos que lo siga siendo.', linkLabel: 'Leer el manifiesto', anchor: 'manifiesto' },
 };
 
 export const pages: Page[] = [
@@ -64,11 +66,24 @@ export const pages: Page[] = [
     lead: 'EcoHaven International nació en 2024 en Floridablanca para unir dos cosas que casi siempre van separadas: cuidar la tierra y que la tierra dé de comer a quien la trabaja.',
     hero: foto('Paisaje rural de Santander', 'Paisaje de las fincas del piloto en Santander, con personas trabajando.'),
     blocks: [
-      { kind: 'prose', title: 'Por qué existimos', paragraphs: [
-        'En zonas rurales de Colombia hay familias con tierra y ganas de producir, pero sin dinero para semillas, herramientas ni el tiempo que tarda una primera cosecha. Al mismo tiempo, hay suelos degradados que necesitan especies nativas para recuperarse.',
-        'La fundación trabaja en esos dos frentes: reforestación con especies nativas y producción agroecológica que genere ingresos a las familias.',
-        // TODO: historia del fundador en primera persona (3 o 4 frases)
-      ] },
+      { kind: 'manifesto', anchor: 'manifiesto', title: 'Manifiesto',
+      headline: 'Colombia es un país de bosques. Queremos que lo siga siendo.',
+      paragraphs: [
+        'No creemos en la conservación que deja a la gente afuera. Durante años se ha protegido el bosque cerrándole la puerta a quien vive a su lado. Y quien vive junto al bosque sin tener con qué comer termina tumbándolo. No por maldad: por necesidad.',
+        'Nosotros partimos de otro lugar. La especie que se protege y la familia que vive junto a ella son parte del mismo territorio. Ninguna se salva sacrificando a la otra.',
+        'Coexistir no es que el oso y el campesino nunca se crucen. Es que, cuando se crucen, ninguno de los dos tenga que perder.',
+      ],
+      principles: [
+        { title: 'La conservación empieza en la finca.', text: 'Una familia que produce bien en su tierra no necesita abrirle paso al potrero en el monte.' },
+        { title: 'Quien vive en el territorio es quien lo cuida.', text: 'Por eso sembramos con las comunidades, no para ellas.' },
+        { title: 'Primero lo nativo.', text: 'Abarco, guácimo, roble: sembramos lo que el suelo reconoce.' },
+        { title: 'El apoyo vuelve a la tierra.', text: 'Así está diseñado el Programa Raíces: cada familia devuelve lo que recibió después de la cosecha, y ese retorno llega a la siguiente.' },
+        { title: 'También sembramos donde el conflicto dejó huella.', text: 'En 2025 lo hicimos en Orito y en Neiva, junto al Batallón de Desminado Humanitario N.º 5.' },
+        { title: 'Lo que hacemos se puede verificar.', text: 'Cada acción tiene fecha, lugar y el documento que la respalda.' },
+      ],
+      closing: 'El oso andino es el jardinero del bosque: recorre la montaña y siembra a su paso. Queremos un campo lleno de jardineros, de cuatro patas y de dos.',
+      signature: 'Proteger sin expulsar. Producir sin arrasar.' },
+      // TODO: historia del fundador en primera persona (3 o 4 frases), en la página Equipo y gobierno
       { kind: 'facts', title: 'La fundación en datos', items: [
         { label: 'Constitución', value: '22 de julio de 2024' },
         { label: 'Sede', value: 'Floridablanca, Santander' },
