@@ -107,8 +107,7 @@ export const pages: Page[] = [
     hero: foto('Equipo de la fundación en campo', 'Foto del equipo junto, en campo.'),
     blocks: [
       { kind: 'people', items: [
-        // TODO: biografía del fundador en primera persona (3 o 4 frases)
-        { name: org.legalRep, role: 'Fundador y representante legal', photo: { src: '/equipo/fundador-jhon-caballero.webp', alt: `Retrato de ${org.legalRep}, fundador de la Fundación EcoHaven International`, need: '' } },
+        { name: org.legalRep, role: 'Fundador y representante legal', bio: 'Ingeniero civil de la Escuela de Ingenieros Militares (ESING), con profundización en BIM, gestión de obras civiles e impacto ambiental. Se dedica a la gestión, planeación y supervisión de proyectos de infraestructura y a la coordinación de equipos y recursos. Su trayectoria incluye el servicio como soldado profesional en el Ejército Nacional de Colombia. Desde 2024 dirige la Fundación EcoHaven International como director ejecutivo.', photo: { src: '/equipo/fundador-jhon-caballero.webp', alt: `Retrato de ${org.legalRep}, fundador de la Fundación EcoHaven International`, need: '' } },
         { name: org.deputyRep, role: 'Representante legal suplente', photo: foto(`Retrato de ${org.deputyRep}`, 'Retrato con luz natural.') },
       ], note: 'Junta directiva: pendiente de nombres y cargos.' },
     ],
