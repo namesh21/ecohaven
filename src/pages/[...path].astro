@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeView from '../components/HomeView.astro';
+import PageHero from '../components/PageHero.astro';
+import Blocks from '../components/Blocks.astro';
+import type { Lang, RouteKey } from '../data/types';
+import { routes, href } from '../data/routes';
+import { getContent, getPage } from '../data';
+import { org } from '../data/org';
+
+export function getStaticPaths() {
+  const langs: Lang[] = ['es', 'en'];
+  return langs.flatMap((lang) =>
+    (Object.keys(routes) as RouteKey[]).map((key) => {
+      const path = routes[key][lang].replace(/^\/|\/$/g, '');
+      return { params: { path: path === '' ? undefined : path }, props: { lang, key } };
+    }),
+  );
+}
+
+const { lang, key } = Astro.props as { lang: Lang; key: RouteKey };
+const other: Lang = lang === 'es' ? 'en' : 'es';
+const path = href(key, lang);
+const altPath = href(key, other);
+const { home, ui } = getContent(lang);
+const page = key === 'home' ? undefined : getPage(lang, key);
+if (key !== 'home' && !page) throw new Error(`Falta contenido para ${lang}/${key}`);
+
+// Miga de pan: Inicio > padre > página
+const trail: { label: string; href: string }[] = [];
+if (page) {
+  const chain: RouteKey[] = [];
+  let cursor: RouteKey | undefined = page.key;
+  while (cursor) {
+    chain.unshift(cursor);
+    cursor = getPage(lang, cursor)?.parent;
+  }
+  trail.push({ label: ui.home, href: href('home', lang) });
+  chain.forEach((k) => trail.push({ label: getPage(lang, k)?.navLabel ?? k, href: href(k, lang) }));
+}
+
+const schema: Record<string, unknown>[] = [];
+if (page?.date) {
+  schema.push({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: page.h1,
+    description: page.description,
+    datePublished: page.date,
+    inLanguage: lang,
+    author: { '@type': 'Organization', name: org.name },
+    publisher: { '@type': 'Organization', name: org.name },
+    mainEntityOfPage: Astro.site ? new URL(path, Astro.site).href : path,
+  });
+}
+if (page) {
+  const faq = page.blocks.find((b) => b.kind === 'faq');
+  if (faq && faq.kind === 'faq') {
+    schema.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    });
+  }
+}
+---
+<BaseLayout
+  title={page ? page.seoTitle : home.seoTitle}
+  description={page ? page.description : home.description}
+  lang={lang}
+  path={path}
+  altPath={altPath}
+  current={key}
+  noindex={page?.noindex}
+  schema={schema}
+>
+  {page ? (
+    <>
+      <PageHero page={page} lang={lang} trail={trail} />
+      <Blocks blocks={page.blocks} lang={lang} />
+    </>
+  ) : (
+    <HomeView lang={lang} />
+  )}
+</BaseLayout>

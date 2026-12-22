@@ -1,0 +1,27 @@
+---
+import type { Lang, RouteKey } from '../data/types';
+import { href, projectKeys } from '../data/routes';
+import { getContent, getPage } from '../data';
+import PhotoSlot from './PhotoSlot.astro';
+
+interface Props { lang: Lang; only?: RouteKey[] }
+const { lang, only } = Astro.props;
+const { ui } = getContent(lang);
+const list = (only ?? projectKeys)
+  .map((key) => getPage(lang, key))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p))
+  .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+---
+<div class="grid grid--3">
+  {list.map((p) => (
+    <a class="card card--link" href={href(p.key, lang)}>
+      <PhotoSlot photo={p.hero} pendingLabel={ui.photoPending} class="card__photo" />
+      <div class="card__body">
+        {p.date && <time class="card__meta" datetime={p.date}>{p.dateLabel} · {p.place}</time>}
+        <h3>{p.h1}</h3>
+        <p>{p.lead}</p>
+        <span class="card__more">{ui.readMore} →</span>
+      </div>
+    </a>
+  ))}
+</div>

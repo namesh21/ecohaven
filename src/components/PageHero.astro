@@ -1,0 +1,21 @@
+---
+import type { Lang, Page } from '../data/types';
+import { getContent } from '../data';
+import PhotoSlot from './PhotoSlot.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+
+interface Props { page: Page; lang: Lang; trail: { label: string; href: string }[] }
+const { page, lang, trail } = Astro.props;
+const { ui } = getContent(lang);
+---
+<section class="hero hero--page">
+  <PhotoSlot photo={page.hero} pendingLabel={ui.photoPending} tone="dark" class="hero__photo" eager />
+  <div class="hero__shade"></div>
+  <div class="wrap hero__content">
+    <Breadcrumbs trail={trail} site={Astro.site} />
+    {page.eyebrow && <p class="eyebrow">{page.eyebrow}</p>}
+    <h1>{page.h1}</h1>
+    <p class="hero__lead">{page.lead}</p>
+    {page.date && <p class="hero__meta"><time datetime={page.date}>{page.dateLabel}</time> · {page.place}</p>}
+  </div>
+</section>

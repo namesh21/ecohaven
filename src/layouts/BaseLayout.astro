@@ -1,72 +1,77 @@
 ---
-import '../styles/global.css';
-import '../styles/field-notebook.css';
+import '../styles/site.css';
+import type { Lang, RouteKey } from '../data/types';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { org } from '../data/org';
 
 interface Props {
   title: string;
   description: string;
-  lang?: 'en' | 'es';
-  canonicalPath?: string;
-  alternatePath?: string;
+  lang: Lang;
+  path: string;
+  altPath: string;
+  current?: RouteKey;
+  noindex?: boolean;
+  schema?: Record<string, unknown>[];
 }
-const { title, description, lang = 'en', canonicalPath, alternatePath: suppliedAlternatePath } = Astro.props;
-const canonicalUrl = canonicalPath && Astro.site ? new URL(canonicalPath, Astro.site) : undefined;
-const alternatePath = suppliedAlternatePath ?? canonicalPath?.replace(/^\/(en|es)\//, (_match, locale) => locale === 'en' ? '/' : '/en/');
-const spanishPath = lang === 'es' ? canonicalPath : alternatePath;
-const englishPath = lang === 'en' ? canonicalPath : alternatePath;
-const organizationSchema = {
+const { title, description, lang, path, altPath, current, noindex = false, schema = [] } = Astro.props;
+const site = Astro.site;
+const abs = (p: string) => (site ? new URL(p, site).href : p);
+const esPath = lang === 'es' ? path : altPath;
+const enPath = lang === 'en' ? path : altPath;
+const ngo = {
   '@context': 'https://schema.org',
   '@type': 'NGO',
-  name: 'Fundación EcoHaven International',
-  alternateName: 'EcoHaven International (EH-I)',
-  description: 'Colombian nonprofit foundation working on ecological restoration, native-species reforestation, environmental education and agroecology with rural communities.',
-  url: Astro.site?.href,
-  email: 'ecohaveninternational@gmail.com',
-  telephone: '+57 310 296 9949',
-  foundingDate: '2024-07-22',
-  taxID: '901.856.014-5',
+  name: org.name,
+  alternateName: `EcoHaven International (${org.acronym})`,
+  url: site?.href,
+  logo: abs('/favicon.svg'),
+  email: org.email,
+  telephone: org.phone,
+  foundingDate: org.founded,
+  taxID: org.nit,
   nonprofitStatus: 'Nonprofit',
   address: { '@type': 'PostalAddress', streetAddress: 'Carrera 15A # 57A-105, Barrio El Reposo', addressLocality: 'Floridablanca', addressRegion: 'Santander', addressCountry: 'CO' },
   areaServed: ['Santander', 'Putumayo', 'Huila'],
 };
+const graph = current === 'home' ? [ngo, ...schema] : schema;
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
     <meta name="description" content={description} />
-    <meta property="og:type" content="website" />
+    <link rel="canonical" href={abs(path)} />
+    <link rel="alternate" hreflang="es" href={abs(esPath)} />
+    <link rel="alternate" hreflang="en" href={abs(enPath)} />
+    <link rel="alternate" hreflang="x-default" href={abs(esPath)} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+    <meta property="og:type" content={current?.startsWith('project') ? 'article' : 'website'} />
+    <meta property="og:site_name" content={org.name} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_CO'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL("/social-card.svg", Astro.url).href} />
-    <meta property="og:image:alt" content="EcoHaven International logo" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={new URL("/social-card.svg", Astro.url).href} />
-    <meta name="theme-color" content="#0d261b" />
-    <meta name="robots" content="index, follow" />
-    <title>{title}</title>
+    <meta property="og:url" content={abs(path)} />
+    <!-- TODO: trocar por uma foto real em JPG 1200x630 (SVG não aparece no WhatsApp/Facebook) -->
+    <meta property="og:image" content={abs('/social-card.svg')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1e4a2c" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-    {canonicalPath && alternatePath && Astro.site && (
-      <>
-        {englishPath && <link rel="alternate" hreflang="en" href={new URL(englishPath, Astro.site)} />}
-        {spanishPath && <link rel="alternate" hreflang="es" href={new URL(spanishPath, Astro.site)} />}
-        {spanishPath && <link rel="alternate" hreflang="x-default" href={new URL(spanishPath, Astro.site)} />}
-      </>
-    )}
-    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
-    <slot name="head" />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    {graph.map((g) => <script type="application/ld+json" set:html={JSON.stringify(g)} />)}
   </head>
   <body>
-    <slot />
+    <Header lang={lang} alternate={altPath} current={current} />
+    <main id="main"><slot /></main>
+    <Footer lang={lang} />
     <script>
-      // Eventos de conversão: vão para o GA4 se o gtag estiver instalado (ou para o dataLayer, se houver GTM).
+      // Eventos de conversión: van a GA4 si hay gtag, o al dataLayer si hay GTM.
       document.addEventListener('click', (event) => {
         const el = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-track]');
         if (!el) return;
@@ -79,4 +84,3 @@ const organizationSchema = {
     </script>
   </body>
 </html>
-

@@ -1,21 +1,16 @@
 ---
-// Muestra la foto real cuando existe `src`. Sin foto, deja un espacio marcado
-// con lo que hace falta, para no volver a usar fotos de banco.
-interface Props {
-  src?: string;
-  alt: string;
-  need: string;
-  pendingLabel: string;
-  class?: string;
-  eager?: boolean;
-}
-const { src, alt, need, pendingLabel, class: className = '', eager = false } = Astro.props;
+// Foto real cuando hay `src`; si no, un espacio marcado que dice qué foto falta.
+import type { Photo } from '../data/types';
+interface Props { photo: Photo; pendingLabel: string; creditPrefix?: string; tone?: 'dark' | 'light'; class?: string; eager?: boolean }
+const { photo, pendingLabel, creditPrefix = '©', tone = 'light', class: className = '', eager = false } = Astro.props;
 ---
-{src ? (
-  <img class={`photo ${className}`} src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+{photo.src ? (
+  <figure class={`photo ${className}`}>
+    <img src={photo.src} alt={photo.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    {photo.credit && <figcaption class="photo__credit">© {photo.credit}</figcaption>}
+  </figure>
 ) : (
-  <div class={`photo-slot ${className}`} role="img" aria-label={alt}>
-    <span class="photo-slot__label">{pendingLabel}</span>
-    <span class="photo-slot__need">{need}</span>
+  <div class={`photo photo--pending photo--${tone} ${className}`} role="img" aria-label={photo.alt} data-credit-prefix={creditPrefix}>
+    <span class="photo__pending"><strong>{pendingLabel}:</strong> {photo.need}</span>
   </div>
 )}

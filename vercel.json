@@ -1,0 +1,13 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/es", "destination": "/", "permanent": true },
+    { "source": "/es/nosotros", "destination": "/nosotros/", "permanent": true },
+    { "source": "/es/proyectos", "destination": "/proyectos/", "permanent": true },
+    { "source": "/es/impacto", "destination": "/proyectos/", "permanent": true },
+    { "source": "/es/donaciones", "destination": "/apoya/", "permanent": true },
+    { "source": "/es/contacto", "destination": "/contacto/", "permanent": true },
+    { "source": "/en/impact", "destination": "/en/projects/", "permanent": true },
+    { "source": "/en/donate", "destination": "/en/support/", "permanent": true }
+  ]
+}

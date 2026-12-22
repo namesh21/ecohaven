@@ -1,0 +1,47 @@
+---
+import type { Lang, RouteKey } from '../data/types';
+import { href } from '../data/routes';
+import { getContent, getPage, waLink } from '../data';
+import { org } from '../data/org';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { ui } = getContent(lang);
+const label = (key: RouteKey) => getPage(lang, key)?.navLabel ?? key;
+const explore: RouteKey[] = ['about', 'team', 'raices', 'reforestation', 'education', 'regions', 'projects', 'news'];
+const legal: RouteKey[] = ['transparency', 'support', 'sponsor', 'companies', 'faq', 'privacy', 'contact'];
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <p class="footer__brand">{org.name}</p>
+      <p class="footer__about">{ui.footerAbout}</p>
+      <dl class="footer__legal">
+        <div><dt>NIT</dt><dd>{org.nit}</dd></div>
+        <div><dt>{lang === 'en' ? 'Registry' : 'Matrícula'}</dt><dd>{org.registry} · {org.registryChamber}</dd></div>
+        <div><dt>{lang === 'en' ? 'Oversight' : 'Vigilancia'}</dt><dd>{lang === 'en' ? 'Government of Santander' : 'Gobernación de Santander'}</dd></div>
+      </dl>
+    </div>
+    <nav aria-label={ui.footerNav}>
+      <p class="footer__title">{ui.footerNav}</p>
+      <ul>{explore.map((key) => <li><a href={href(key, lang)}>{label(key)}</a></li>)}</ul>
+    </nav>
+    <nav aria-label={ui.footerLegal}>
+      <p class="footer__title">{ui.footerLegal}</p>
+      <ul>
+        {legal.map((key) => <li><a href={href(key, lang)}>{label(key)}</a></li>)}
+        <li><a href="/sitemap.xml">{ui.sitemap}</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="footer__title">{ui.footerContact}</p>
+      <ul>
+        <li>{org.address}</li>
+        <li><a href={waLink(lang)} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="footer">{ui.whatsapp} {org.phone}</a></li>
+        <li><a href={`mailto:${org.email}`} data-track="email_click" data-track-location="footer">{org.email}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer__bottom">© {year} {org.name} ({org.acronym}) · NIT {org.nit}</div>
+</footer>

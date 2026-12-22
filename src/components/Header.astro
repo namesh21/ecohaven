@@ -1,0 +1,40 @@
+---
+import type { Lang, RouteKey } from '../data/types';
+import { href, menu } from '../data/routes';
+import { getContent, getPage } from '../data';
+
+interface Props { lang: Lang; alternate: string; current?: RouteKey }
+const { lang, alternate, current } = Astro.props;
+const { ui } = getContent(lang);
+const label = (key: RouteKey) => getPage(lang, key)?.navLabel ?? key;
+---
+<a class="skip" href="#main">{ui.skip}</a>
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="brand" href={href('home', lang)}>
+      <img src="/favicon.svg" alt="" width="40" height="40" />
+      <span class="brand__name">EcoHaven<small>International</small></span>
+    </a>
+    <details class="nav-toggle">
+      <summary>{ui.menu}</summary>
+      <nav class="nav" aria-label={lang === 'en' ? 'Main' : 'Principal'}>
+        <ul class="nav__list">
+          {menu.map((item) => (
+            <li class:list={['nav__item', { 'has-sub': item.children }]}>
+              <a href={href(item.key, lang)} aria-current={current === item.key ? 'page' : undefined}>{label(item.key)}</a>
+              {item.children && (
+                <ul class="nav__sub">
+                  {item.children.map((child) => <li><a href={href(child, lang)} aria-current={current === child ? 'page' : undefined}>{label(child)}</a></li>)}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+    <div class="header__actions">
+      <a class="lang" href={alternate} hreflang={lang === 'en' ? 'es' : 'en'} lang={lang === 'en' ? 'es' : 'en'} title={ui.switchName}>{ui.switchLabel}</a>
+      <a class="btn btn--primary btn--small" href={href('support', lang)} data-track="support_click" data-track-location="header">{label('support')}</a>
+    </div>
+  </div>
+</header>
