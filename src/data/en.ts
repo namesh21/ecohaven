@@ -105,8 +105,8 @@ export const pages: Page[] = [
     hero: photo('Foundation team in the field', 'The team together, in the field.'),
     blocks: [
       { kind: 'people', items: [
-        { name: 'Founder name', role: 'Founder', bio: 'Pending: 3 or 4 first-person sentences on why they started the foundation.', pending: true, photo: photo('Portrait of the founder', 'Portrait in natural light, ideally in the field.') },
-        { name: org.legalRep, role: 'Legal representative', photo: photo(`Portrait of ${org.legalRep}`, 'Portrait in natural light.') },
+        // TODO: founder's first-person bio (3 or 4 sentences)
+        { name: org.legalRep, role: 'Founder and legal representative', photo: { src: '/equipo/fundador-jhon-caballero.webp', alt: `Portrait of ${org.legalRep}, founder of the EcoHaven International Foundation`, need: '' } },
         { name: org.deputyRep, role: 'Deputy legal representative', photo: photo(`Portrait of ${org.deputyRep}`, 'Portrait in natural light.') },
       ], note: 'Board of directors: names and roles pending.' },
     ],
