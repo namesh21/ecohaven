@@ -64,7 +64,7 @@ p { margin: 0; }
 .hero { position: relative; isolation: isolate; display: flex; align-items: flex-end; color: #fff; background: var(--forest-dark); overflow: hidden; }
 .hero--home { min-height: min(88vh, 760px); }
 .hero--page { min-height: 440px; }
-.hero__photo { position: absolute; inset: 0; z-index: -2; }
+.hero .hero__photo { position: absolute; inset: 0; z-index: -2; }
 .hero__photo img { width: 100%; height: 100%; object-fit: cover; }
 .hero__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.05) 30%, rgba(10,25,15,.78) 100%); }
 .hero__content { padding: 7rem 0 3.5rem; }

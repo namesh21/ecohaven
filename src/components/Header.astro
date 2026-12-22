@@ -14,7 +14,7 @@ const label = (key: RouteKey) => getPage(lang, key)?.navLabel ?? key;
     <a class="brand" href={href('home', lang)}>
       <img class="brand__logo" src="/logo/logo.svg" alt="Fundación EcoHaven International" width="161" height="52" />
     </a>
-    <details class="nav-toggle">
+    <details class="nav-toggle" open>
       <summary>{ui.menu}</summary>
       <nav class="nav" aria-label={lang === 'en' ? 'Main' : 'Principal'}>
         <ul class="nav__list">
@@ -37,3 +37,11 @@ const label = (key: RouteKey) => getPage(lang, key)?.navLabel ?? key;
     </div>
   </div>
 </header>
+<script>
+  // O menu fica sempre aberto no computador; no celular começa fechado atrás do botão "Menú".
+  const toggle = document.querySelector<HTMLDetailsElement>('.nav-toggle');
+  const mobile = window.matchMedia('(max-width: 960px)');
+  const sync = () => { if (toggle) toggle.open = !mobile.matches; };
+  sync();
+  mobile.addEventListener('change', sync);
+</script>
