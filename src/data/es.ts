@@ -107,9 +107,7 @@ export const pages: Page[] = [
     hero: foto('Equipo de la fundación en campo', 'Foto del equipo junto, en campo.'),
     blocks: [
       { kind: 'people', items: [
-        // TODO: nombre, cargo, foto y biografía del fundador o fundadora
-        { name: 'Nombre del fundador o fundadora', role: 'Fundador/a', bio: 'Pendiente: 3 o 4 frases en primera persona sobre por qué creó la fundación.', pending: true, photo: foto('Retrato del fundador o fundadora', 'Retrato con luz natural, de preferencia en campo.') },
-        { name: org.legalRep, role: 'Representante legal', photo: foto(`Retrato de ${org.legalRep}`, 'Retrato con luz natural.') },
+        { name: org.legalRep, role: 'Fundador y representante legal', bio: 'Ingeniero civil de la Escuela de Ingenieros Militares (ESING), con profundización en BIM, gestión de obras civiles e impacto ambiental. Se dedica a la gestión, planeación y supervisión de proyectos de infraestructura y a la coordinación de equipos y recursos. Su trayectoria incluye el servicio como soldado profesional en el Ejército Nacional de Colombia. Desde 2024 dirige la Fundación EcoHaven International como director ejecutivo.', photo: { src: '/equipo/fundador-jhon-caballero.webp', alt: `Retrato de ${org.legalRep}, fundador de la Fundación EcoHaven International`, need: '' } },
         { name: org.deputyRep, role: 'Representante legal suplente', photo: foto(`Retrato de ${org.deputyRep}`, 'Retrato con luz natural.') },
       ], note: 'Junta directiva: pendiente de nombres y cargos.' },
     ],

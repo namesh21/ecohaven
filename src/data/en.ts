@@ -105,8 +105,7 @@ export const pages: Page[] = [
     hero: photo('Foundation team in the field', 'The team together, in the field.'),
     blocks: [
       { kind: 'people', items: [
-        { name: 'Founder name', role: 'Founder', bio: 'Pending: 3 or 4 first-person sentences on why they started the foundation.', pending: true, photo: photo('Portrait of the founder', 'Portrait in natural light, ideally in the field.') },
-        { name: org.legalRep, role: 'Legal representative', photo: photo(`Portrait of ${org.legalRep}`, 'Portrait in natural light.') },
+        { name: org.legalRep, role: 'Founder and legal representative', bio: "A civil engineer trained at Colombia's Military Engineering School (ESING), with further studies in BIM, civil works management and environmental impact. His work focuses on planning, managing and supervising infrastructure projects, and on coordinating teams and resources. His background includes service as a professional soldier in the Colombian National Army. He has led the EcoHaven International Foundation as executive director since 2024.", photo: { src: '/equipo/fundador-jhon-caballero.webp', alt: `Portrait of ${org.legalRep}, founder of the EcoHaven International Foundation`, need: '' } },
         { name: org.deputyRep, role: 'Deputy legal representative', photo: photo(`Portrait of ${org.deputyRep}`, 'Portrait in natural light.') },
       ], note: 'Board of directors: names and roles pending.' },
     ],
