@@ -1,0 +1,27 @@
+---
+// Página de error propia, en español con enlace a la versión en inglés.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { href } from '../data/routes';
+---
+<BaseLayout
+  title="Página no encontrada | Fundación EcoHaven International"
+  description="La página que buscas no existe o cambió de dirección."
+  lang="es"
+  path="/404/"
+  altPath="/en/"
+  noindex
+>
+  <section class="hero hero--page">
+    <div class="photo photo--pending photo--dark hero__photo" aria-hidden="true"></div>
+    <div class="hero__shade"></div>
+    <div class="wrap hero__content">
+      <p class="eyebrow">Error 404</p>
+      <h1>Esta página no existe o cambió de dirección.</h1>
+      <p class="hero__lead">Puedes volver al inicio o ver lo que hacemos. <span lang="en">This page doesn't exist or has moved.</span></p>
+      <p class="hero__meta" style="display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem">
+        <a class="btn btn--primary" href={href('home', 'es')}>Volver al inicio</a>
+        <a class="btn btn--light" href={href('home', 'en')} lang="en" hreflang="en">English home</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

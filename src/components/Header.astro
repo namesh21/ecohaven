@@ -31,17 +31,19 @@ const label = (key: RouteKey) => getPage(lang, key)?.navLabel ?? key;
         </ul>
       </nav>
     </details>
+    <script is:inline>
+      // Se ejecuta antes de pintar: en el celular el menú arranca cerrado, sin que la página salte.
+      (function () {
+        var t = document.currentScript.previousElementSibling;
+        var m = window.matchMedia('(max-width: 960px)');
+        var sync = function () { t.open = !m.matches; };
+        sync();
+        m.addEventListener('change', sync);
+      })();
+    </script>
     <div class="header__actions">
       <a class="lang" href={alternate} hreflang={lang === 'en' ? 'es' : 'en'} lang={lang === 'en' ? 'es' : 'en'} title={ui.switchName}>{ui.switchLabel}</a>
       <a class="btn btn--primary btn--small" href={href('support', lang)} data-track="support_click" data-track-location="header">{label('support')}</a>
     </div>
   </div>
 </header>
-<script>
-  // O menu fica sempre aberto no computador; no celular começa fechado atrás do botão "Menú".
-  const toggle = document.querySelector<HTMLDetailsElement>('.nav-toggle');
-  const mobile = window.matchMedia('(max-width: 960px)');
-  const sync = () => { if (toggle) toggle.open = !mobile.matches; };
-  sync();
-  mobile.addEventListener('change', sync);
-</script>

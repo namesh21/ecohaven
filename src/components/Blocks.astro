@@ -68,7 +68,7 @@ const { ui } = getContent(lang);
       {b.kind === 'docs' && (
         <ul class="docs">
           {b.items.map((d) => (
-            <li><span>{d.label}</span>{d.href ? <a href={d.href} target="_blank" rel="noopener" data-track="document_download">{ui.download} ↓</a> : <em>{ui.docPending}</em>}</li>
+            <li><span>{d.label}</span>{d.href ? <a href={d.href} target="_blank" rel="noopener" data-track="document_download">{ui.download} ↓</a> : <a href={`mailto:${org.email}?subject=${encodeURIComponent(`${ui.docRequestSubject}: ${d.label}`)}`} data-track="document_request">{ui.docPending}</a>}</li>
           ))}
         </ul>
       )}

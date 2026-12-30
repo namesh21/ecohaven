@@ -84,6 +84,7 @@ export interface HomeContent {
 export interface UiStrings {
   photoPending: string;
   docPending: string;
+  docRequestSubject: string;
   download: string;
   home: string;
   menu: string;

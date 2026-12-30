@@ -1,5 +1,10 @@
 /* EcoHaven International: linguagem visual inspirada no WWF e no Greenpeace.
    Foto grande com crédito, títulos condensados fortes, um único botão de ação por bloco. */
+/* Fuentes servidas desde el propio sitio (subconjunto latino), para no depender de Google Fonts
+   y evitar que los títulos cambien de tamaño al cargar. */
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/barlow-condensed-700.woff2') format('woff2'); }
+@font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/source-sans-3.woff2') format('woff2'); }
+
 :root {
   --forest: #173a24;
   --forest-dark: #0f2818;
@@ -83,8 +88,11 @@ p { margin: 0; }
 .photo { margin: 0; position: relative; overflow: hidden; background: var(--sand); }
 .photo img { width: 100%; height: 100%; object-fit: cover; }
 .photo__credit { position: absolute; right: .6rem; bottom: .5rem; font-size: .75rem; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
-.photo--pending { display: flex; align-items: flex-start; padding: 1rem; background: repeating-linear-gradient(135deg, var(--sand) 0 14px, #e6dfcf 14px 28px); }
-.photo--pending.photo--dark { background: repeating-linear-gradient(135deg, #1c4229 0 18px, #214b30 18px 36px); }
+.photo--pending { display: flex; align-items: flex-start; padding: 1rem; background: radial-gradient(circle at 30% 20%, #f6f1e6, var(--sand) 70%); }
+.photo--pending::before { content: ''; position: absolute; inset: 0; background: url('/logo/oso.svg') no-repeat center / auto 46%; opacity: .1; pointer-events: none; }
+.photo--pending.photo--dark { background: radial-gradient(circle at 70% 30%, #23533a, var(--forest) 65%); }
+.photo--pending.photo--dark::before { background-image: url('/logo/oso-reverso.svg'); background-size: auto 58%; background-position: 85% center; opacity: .07; }
+.photo__pending { position: relative; }
 .photo__pending { max-width: 46ch; padding: .45rem .7rem; font-size: .85rem; line-height: 1.35; background: rgba(255,255,255,.92); color: var(--ink); border-left: 4px solid var(--corn); }
 .hero .photo--pending { align-items: flex-start; justify-content: flex-end; padding: 5.5rem 1.25rem 1rem; }
 
