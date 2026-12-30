@@ -1,8 +1,10 @@
 ---
-// Foto real cuando hay `src`; si no, un espacio marcado que dice qué foto falta.
+// Foto real cuando hay `src`; si no, un fondo de marca con el oso (y, en desarrollo, qué foto falta).
 import type { Photo } from '../data/types';
 interface Props { photo: Photo; pendingLabel: string; creditPrefix?: string; tone?: 'dark' | 'light'; class?: string; eager?: boolean }
 const { photo, pendingLabel, creditPrefix = '©', tone = 'light', class: className = '', eager = false } = Astro.props;
+// El aviso de qué foto falta solo aparece en desarrollo (npm run dev); el público ve un fondo de marca.
+const showNote = import.meta.env.DEV;
 ---
 {photo.src ? (
   <figure class={`photo ${className}`}>
@@ -11,6 +13,6 @@ const { photo, pendingLabel, creditPrefix = '©', tone = 'light', class: classNa
   </figure>
 ) : (
   <div class={`photo photo--pending photo--${tone} ${className}`} role="img" aria-label={photo.alt} data-credit-prefix={creditPrefix}>
-    <span class="photo__pending"><strong>{pendingLabel}:</strong> {photo.need}</span>
+    {showNote && <span class="photo__pending"><strong>{pendingLabel}:</strong> {photo.need}</span>}
   </div>
 )}

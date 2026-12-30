@@ -24,12 +24,14 @@ const ngo = {
   '@context': 'https://schema.org',
   '@type': 'NGO',
   name: org.name,
+  legalName: org.name,
   alternateName: `EcoHaven International (${org.acronym})`,
   url: site?.href,
   logo: abs('/icon-512.png'),
   email: org.email,
   telephone: org.phone,
   foundingDate: org.founded,
+  founder: { '@type': 'Person', name: org.legalRep, jobTitle: lang === 'en' ? 'Founder and executive director' : 'Fundador y director ejecutivo' },
   taxID: org.nit,
   nonprofitStatus: 'Nonprofit',
   address: { '@type': 'PostalAddress', streetAddress: 'Carrera 15A # 57A-105, Barrio El Reposo', addressLocality: 'Floridablanca', addressRegion: 'Santander', addressCountry: 'CO' },
@@ -66,9 +68,8 @@ const graph = current === 'home' ? [ngo, ...schema] : schema;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap.xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin />
     {graph.map((g) => <script type="application/ld+json" set:html={JSON.stringify(g)} />)}
   </head>
   <body>
